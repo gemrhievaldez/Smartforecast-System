@@ -1,0 +1,222 @@
+/* User Management Page Styles */
+
+.page-title {
+    margin: 0 0 8px 0;
+    font-size: 24px;
+    font-weight: 700;
+    color: #1F2936;
+}
+
+.page-subtitle {
+    margin: 0 0 20px 0;
+    color: #798EAE;
+    font-size: 14px;
+}
+
+/* Add User Button */
+.add-user-btn {
+    background: #1F2936;
+    color: #fff;
+}
+
+.add-user-btn:hover {
+    background: #374151;
+}
+
+/* Search and Filter Wrapper */
+.toolbar {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.search-wrapper {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+.search-wrapper .iconsax {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: #798EAE;
+    font-size: 18px;
+    z-index: 2;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+    margin: 0;
+}
+
+.user-search-input {
+    width: 100%;
+    padding: 10px 15px 10px 44px;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #1F2936;
+    box-sizing: border-box;
+    line-height: 1.5;
+    height: 40px;
+    margin: 0;
+}
+
+.user-search-input::placeholder {
+    color: #9CA3AF;
+}
+
+.user-search-input:focus {
+    outline: none;
+    border-color: #695CFE;
+}
+
+.role-filter-wrapper {
+    position: relative;
+    display: inline-block;
+    min-width: 180px;
+    width: auto;
+    flex-shrink: 0;
+}
+
+.role-filter {
+    width: 100%;
+    min-width: 180px;
+    padding: 10px 40px 10px 15px;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    font-size: 14px;
+    background: #fff;
+    color: #1F2936;
+    appearance: none;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.role-filter:focus {
+    outline: none;
+    border-color: #695CFE;
+}
+
+.role-filter-wrapper .iconsax {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: #798EAE;
+    font-size: 16px;
+    z-index: 1;
+}
+
+/* Table Container */
+.table-container {
+    margin-top: 20px;
+    overflow-x: auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Table Styling */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+table thead {
+    background: #F9FAFB;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+table th {
+    padding: 16px 20px;
+    text-align: left;
+    font-weight: 600;
+    color: #374151;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+table td {
+    padding: 16px 20px;
+    border-bottom: 1px solid #F3F4F6;
+    color: #1F2936;
+    vertical-align: middle;
+}
+
+table tbody tr:hover {
+    background: #F9FAFB;
+}
+
+table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Action buttons in table */
+.actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.actions button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.actions .edit-btn {
+    color: #1F2936;
+}
+
+.actions .edit-btn:hover {
+    background-color: #F3F4F6;
+}
+
+.actions .delete-btn {
+    color: #EA4335;
+}
+
+.actions .delete-btn:hover {
+    background-color: #FEE2E2;
+}
+
+.actions .iconsax {
+    width: 18px;
+    height: 18px;
+}
+
+/* Status badges - pill-shaped */
+.status {
+    padding: 4px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-block;
+    text-transform: capitalize;
+}
+
+.status.active {
+    background: #0B2FAE;
+    color: #fff;
+}
+
+.status.inactive {
+    background: #E2E8F0;
+    color: #666;
+}
