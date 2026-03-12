@@ -1,0 +1,841 @@
+2026-02-28 00:50:23,114 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://192.168.1.4:8001
+2026-02-28 00:50:23,122 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-02-28 00:50:23,123 - werkzeug - INFO -  * Restarting with stat
+2026-02-28 00:50:25,572 - werkzeug - WARNING -  * Debugger is active!
+2026-02-28 00:50:25,577 - werkzeug - INFO -  * Debugger PIN: 940-685-493
+2026-02-28 00:50:25,586 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 00:50:25] "GET /api/health HTTP/1.1" 200 -
+2026-02-28 00:50:27,842 - __main__ - ERROR - Failed to log activity: You must call `@jwt_required()` or `verify_jwt_in_request()` before using this method
+2026-02-28 00:50:27,888 - __main__ - INFO - Login successful for user: owner
+2026-02-28 00:50:27,889 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 00:50:27] "POST /api/auth/login HTTP/1.1" 200 -
+2026-02-28 00:50:29,966 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 00:50:29] "[33mPOST /api/expenses/upload HTTP/1.1[0m" 404 -
+2026-02-28 00:50:32,131 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 00:50:32] "POST /api/predictions/generate HTTP/1.1" 200 -
+2026-02-28 00:50:34,200 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 00:50:34] "GET /api/predictions/latest?month=2026-02 HTTP/1.1" 200 -
+2026-02-28 00:51:53,116 - werkzeug - INFO -  * Detected change in 'c:\\Users\\sir gem\\Desktop\\CAPSTONE 1 & 2\\SMARTFORECAST\\app\\backend\\server.py', reloading
+2026-02-28 00:52:26,011 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://192.168.1.4:8001
+2026-02-28 00:52:26,011 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-02-28 00:52:26,013 - werkzeug - INFO -  * Restarting with stat
+2026-02-28 00:52:29,402 - werkzeug - WARNING -  * Debugger is active!
+2026-02-28 00:52:29,408 - werkzeug - INFO -  * Debugger PIN: 940-685-493
+2026-02-28 00:52:29,421 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 00:52:29] "GET /api/health HTTP/1.1" 200 -
+2026-02-28 00:52:32,131 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 00:52:32] "GET /api/health HTTP/1.1" 200 -
+2026-02-28 00:52:34,369 - __main__ - ERROR - Failed to log activity: You must call `@jwt_required()` or `verify_jwt_in_request()` before using this method
+2026-02-28 00:52:34,370 - __main__ - INFO - Login successful for user: owner
+2026-02-28 00:52:34,371 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 00:52:34] "POST /api/auth/login HTTP/1.1" 200 -
+2026-02-28 00:52:37,361 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 00:52:37] "POST /api/expenses/upload HTTP/1.1" 200 -
+2026-02-28 00:52:39,636 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 00:52:39] "POST /api/predictions/generate HTTP/1.1" 200 -
+2026-02-28 00:52:41,687 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 00:52:41] "GET /api/predictions/latest?month=2026-02 HTTP/1.1" 200 -
+2026-02-28 00:53:33,346 - werkzeug - INFO -  * Detected change in 'c:\\Users\\sir gem\\Desktop\\CAPSTONE 1 & 2\\SMARTFORECAST\\app\\backend\\server.py', reloading
+2026-02-28 01:27:59,412 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://192.168.1.4:8001
+2026-02-28 01:27:59,412 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-02-28 01:27:59,414 - werkzeug - INFO -  * Restarting with stat
+2026-02-28 01:28:01,995 - werkzeug - WARNING -  * Debugger is active!
+2026-02-28 01:28:02,000 - werkzeug - INFO -  * Debugger PIN: 940-685-493
+2026-02-28 01:28:02,010 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 01:28:02] "GET /api/health HTTP/1.1" 200 -
+2026-02-28 01:28:04,922 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 01:28:04] "GET /api/health HTTP/1.1" 200 -
+2026-02-28 01:28:07,125 - __main__ - ERROR - Failed to log activity: You must call `@jwt_required()` or `verify_jwt_in_request()` before using this method
+2026-02-28 01:28:07,126 - __main__ - INFO - Login successful for user: owner
+2026-02-28 01:28:07,126 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 01:28:07] "POST /api/auth/login HTTP/1.1" 200 -
+2026-02-28 01:28:09,331 - __main__ - ERROR - Failed to log activity: You must call `@jwt_required()` or `verify_jwt_in_request()` before using this method
+2026-02-28 01:28:09,332 - __main__ - INFO - Login successful for user: admin
+2026-02-28 01:28:09,332 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 01:28:09] "POST /api/auth/login HTTP/1.1" 200 -
+2026-02-28 01:28:11,925 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 01:28:11] "POST /api/expenses/upload HTTP/1.1" 200 -
+2026-02-28 01:28:13,975 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 01:28:13] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-02-28 01:28:16,172 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 01:28:16] "POST /api/budgets HTTP/1.1" 200 -
+2026-02-28 01:28:18,558 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 01:28:18] "PUT /api/budgets/sync?month=2026-03 HTTP/1.1" 200 -
+2026-02-28 01:28:22,454 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 01:28:22] "POST /api/budgets/sync HTTP/1.1" 200 -
+2026-02-28 01:28:24,508 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 01:28:24] "GET /api/admin/dashboard HTTP/1.1" 200 -
+2026-02-28 01:37:40,351 - werkzeug - INFO -  * Detected change in 'c:\\Users\\sir gem\\Desktop\\CAPSTONE 1 & 2\\SMARTFORECAST\\app\\backend\\create_tables.py', reloading
+2026-02-28 01:44:36,800 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://192.168.1.4:8001
+2026-02-28 01:44:36,800 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-02-28 01:44:36,802 - werkzeug - INFO -  * Restarting with stat
+2026-02-28 01:44:39,310 - werkzeug - WARNING -  * Debugger is active!
+2026-02-28 01:44:39,315 - werkzeug - INFO -  * Debugger PIN: 940-685-493
+2026-02-28 01:44:39,326 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 01:44:39] "GET /api/health HTTP/1.1" 200 -
+2026-02-28 01:44:42,069 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 01:44:42] "GET /api/health HTTP/1.1" 200 -
+2026-02-28 01:44:44,302 - __main__ - ERROR - Failed to log activity: You must call `@jwt_required()` or `verify_jwt_in_request()` before using this method
+2026-02-28 01:44:44,304 - __main__ - INFO - Login successful for user: owner
+2026-02-28 01:44:44,304 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 01:44:44] "POST /api/auth/login HTTP/1.1" 200 -
+2026-02-28 01:44:48,851 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 01:44:48] "POST /api/predictions/generate HTTP/1.1" 200 -
+2026-02-28 01:44:50,889 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 01:44:50] "GET /api/predictions/metrics/latest?limit=6 HTTP/1.1" 200 -
+2026-02-28 01:44:51,776 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 01:44:51] "OPTIONS /api/analytics/monthly HTTP/1.1" 200 -
+2026-02-28 01:44:51,778 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 01:44:51] "OPTIONS /api/predictions/latest HTTP/1.1" 200 -
+2026-02-28 01:44:52,092 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 01:44:52] "GET /api/predictions/latest HTTP/1.1" 200 -
+2026-02-28 01:44:52,373 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 01:44:52] "[35m[1mGET /api/analytics/monthly HTTP/1.1[0m" 500 -
+2026-02-28 01:44:52,449 - werkzeug - ERROR - Error on request:
+Traceback (most recent call last):
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\werkzeug\debug\__init__.py", line 347, in debug_application
+    app_iter = self.app(environ, start_response)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py", line 1514, in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask_cors\extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask_cors\extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask_jwt_extended\view_decorators.py", line 170, in decorator
+    return current_app.ensure_sync(fn)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\sir gem\Desktop\CAPSTONE 1 & 2\SMARTFORECAST\app\backend\server.py", line 1659, in get_monthly_analytics
+    "top_category": {"category": top_cat['category'], "total": float(top_cat['total']), "percent": round(100 * float(top_cat['total']) / total_all, 1) if total_all else 0},
+                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: unsupported operand type(s) for /: 'float' and 'decimal.Decimal'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\werkzeug\serving.py", line 370, in run_wsgi
+    execute(self.server.app)
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\werkzeug\serving.py", line 333, in execute
+    for data in application_iter:
+                ^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\werkzeug\debug\__init__.py", line 382, in debug_application
+    environ["wsgi.errors"].write("".join(tb.render_traceback_text()))
+OSError: [Errno 22] Invalid argument
+2026-02-28 01:47:04,815 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 01:47:04] "OPTIONS /api/analytics/monthly HTTP/1.1" 200 -
+2026-02-28 01:47:04,818 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 01:47:04] "OPTIONS /api/predictions/latest HTTP/1.1" 200 -
+2026-02-28 01:47:05,084 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 01:47:05] "[35m[1mGET /api/analytics/monthly HTTP/1.1[0m" 500 -
+2026-02-28 01:47:05,091 - werkzeug - ERROR - Error on request:
+Traceback (most recent call last):
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\werkzeug\debug\__init__.py", line 347, in debug_application
+    app_iter = self.app(environ, start_response)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py", line 1514, in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask_cors\extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask_cors\extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask_jwt_extended\view_decorators.py", line 170, in decorator
+    return current_app.ensure_sync(fn)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\sir gem\Desktop\CAPSTONE 1 & 2\SMARTFORECAST\app\backend\server.py", line 1659, in get_monthly_analytics
+    "top_category": {"category": top_cat['category'], "total": float(top_cat['total']), "percent": round(100 * float(top_cat['total']) / total_all, 1) if total_all else 0},
+                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: unsupported operand type(s) for /: 'float' and 'decimal.Decimal'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\werkzeug\serving.py", line 370, in run_wsgi
+    execute(self.server.app)
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\werkzeug\serving.py", line 333, in execute
+    for data in application_iter:
+                ^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\werkzeug\debug\__init__.py", line 382, in debug_application
+    environ["wsgi.errors"].write("".join(tb.render_traceback_text()))
+OSError: [Errno 22] Invalid argument
+2026-02-28 01:47:05,129 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 01:47:05] "GET /api/predictions/latest HTTP/1.1" 200 -
+2026-02-28 01:47:07,364 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 01:47:07] "[35m[1mGET /api/analytics/monthly HTTP/1.1[0m" 500 -
+2026-02-28 01:47:07,368 - werkzeug - ERROR - Error on request:
+Traceback (most recent call last):
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\werkzeug\debug\__init__.py", line 347, in debug_application
+    app_iter = self.app(environ, start_response)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py", line 1514, in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask_cors\extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask_cors\extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask_jwt_extended\view_decorators.py", line 170, in decorator
+    return current_app.ensure_sync(fn)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\sir gem\Desktop\CAPSTONE 1 & 2\SMARTFORECAST\app\backend\server.py", line 1659, in get_monthly_analytics
+    "top_category": {"category": top_cat['category'], "total": float(top_cat['total']), "percent": round(100 * float(top_cat['total']) / total_all, 1) if total_all else 0},
+                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: unsupported operand type(s) for /: 'float' and 'decimal.Decimal'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\werkzeug\serving.py", line 370, in run_wsgi
+    execute(self.server.app)
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\werkzeug\serving.py", line 333, in execute
+    for data in application_iter:
+                ^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\werkzeug\debug\__init__.py", line 382, in debug_application
+    environ["wsgi.errors"].write("".join(tb.render_traceback_text()))
+OSError: [Errno 22] Invalid argument
+2026-02-28 01:47:07,679 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 01:47:07] "GET /api/predictions/latest HTTP/1.1" 200 -
+2026-02-28 01:47:09,021 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 01:47:09] "GET /api/predictions/latest HTTP/1.1" 200 -
+2026-02-28 01:47:09,082 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 01:47:09] "[35m[1mGET /api/analytics/monthly HTTP/1.1[0m" 500 -
+2026-02-28 01:47:09,086 - werkzeug - ERROR - Error on request:
+Traceback (most recent call last):
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\mysql\connector\connection_cext.py", line 540, in get_rows
+    row = fetch_row()
+          ^^^^^^^^^^^
+_mysql_connector.MySQLInterfaceError: Commands out of sync; you can't run this command now
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\werkzeug\debug\__init__.py", line 347, in debug_application
+    app_iter = self.app(environ, start_response)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py", line 1514, in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask_cors\extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask_cors\extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask_jwt_extended\view_decorators.py", line 170, in decorator
+    return current_app.ensure_sync(fn)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\sir gem\Desktop\CAPSTONE 1 & 2\SMARTFORECAST\app\backend\server.py", line 1630, in get_monthly_analytics
+    rows = cursor.fetchall()
+           ^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\mysql\connector\cursor_cext.py", line 973, in fetchall
+    res = super().fetchall()
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\mysql\connector\cursor_cext.py", line 672, in fetchall
+    rows = self._connection.get_rows(raw=self._raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\mysql\connector\connection_cext.py", line 558, in get_rows
+    raise get_mysql_exception(
+mysql.connector.errors.DatabaseError: 2014 (HY000): Commands out of sync; you can't run this command now
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\werkzeug\serving.py", line 370, in run_wsgi
+    execute(self.server.app)
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\werkzeug\serving.py", line 333, in execute
+    for data in application_iter:
+                ^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\werkzeug\debug\__init__.py", line 382, in debug_application
+    environ["wsgi.errors"].write("".join(tb.render_traceback_text()))
+OSError: [Errno 22] Invalid argument
+2026-02-28 01:47:17,466 - werkzeug - INFO -  * Detected change in 'c:\\Users\\sir gem\\Desktop\\CAPSTONE 1 & 2\\SMARTFORECAST\\app\\backend\\server.py', reloading
+2026-02-28 02:32:27,951 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://192.168.1.4:8001
+2026-02-28 02:32:27,951 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-02-28 02:32:27,953 - werkzeug - INFO -  * Restarting with stat
+2026-02-28 02:32:30,397 - werkzeug - WARNING -  * Debugger is active!
+2026-02-28 02:32:30,402 - werkzeug - INFO -  * Debugger PIN: 940-685-493
+2026-02-28 02:32:30,412 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 02:32:30] "GET /api/health HTTP/1.1" 200 -
+2026-02-28 02:32:33,338 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 02:32:33] "GET /api/health HTTP/1.1" 200 -
+2026-02-28 02:32:35,536 - __main__ - ERROR - Failed to log activity: You must call `@jwt_required()` or `verify_jwt_in_request()` before using this method
+2026-02-28 02:32:35,537 - __main__ - INFO - Login successful for user: owner
+2026-02-28 02:32:35,537 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 02:32:35] "POST /api/auth/login HTTP/1.1" 200 -
+2026-02-28 02:32:40,869 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 02:32:40] "POST /api/expenses/upload HTTP/1.1" 200 -
+2026-02-28 02:32:42,926 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 02:32:42] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-02-28 02:32:44,974 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 02:32:44] "[35m[1mGET /api/analytics/monthly HTTP/1.1[0m" 500 -
+2026-02-28 02:32:47,031 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 02:32:47] "GET /api/budgets?month=2026-03 HTTP/1.1" 200 -
+2026-02-28 02:43:30,003 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 02:43:30] "OPTIONS /api/auth/login HTTP/1.1" 200 -
+2026-02-28 02:43:30,411 - __main__ - ERROR - Failed to log activity: You must call `@jwt_required()` or `verify_jwt_in_request()` before using this method
+2026-02-28 02:43:30,412 - __main__ - INFO - Login successful for user: owner
+2026-02-28 02:43:30,412 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 02:43:30] "POST /api/auth/login HTTP/1.1" 200 -
+2026-02-28 02:43:31,116 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 02:43:31] "OPTIONS /api/predictions/next-3 HTTP/1.1" 200 -
+2026-02-28 02:43:31,426 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 02:43:31] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-02-28 02:43:31,673 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 02:43:31] "OPTIONS /api/expenses/summary HTTP/1.1" 200 -
+2026-02-28 02:43:31,767 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 02:43:31] "OPTIONS /api/expenses HTTP/1.1" 200 -
+2026-02-28 02:43:31,768 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 02:43:31] "OPTIONS /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-02-28 02:43:31,769 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 02:43:31] "OPTIONS /api/activity HTTP/1.1" 200 -
+2026-02-28 02:43:31,770 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 02:43:31] "OPTIONS /api/budgets?month=2026-03 HTTP/1.1" 200 -
+2026-02-28 02:43:31,781 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 02:43:31] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-02-28 02:43:31,989 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 02:43:31] "OPTIONS /api/expenses/summary HTTP/1.1" 200 -
+2026-02-28 02:43:32,082 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 02:43:32] "OPTIONS /api/expenses HTTP/1.1" 200 -
+2026-02-28 02:43:32,083 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 02:43:32] "OPTIONS /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-02-28 02:43:32,085 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 02:43:32] "OPTIONS /api/activity HTTP/1.1" 200 -
+2026-02-28 02:43:32,088 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 02:43:32] "OPTIONS /api/budgets?month=2026-03 HTTP/1.1" 200 -
+2026-02-28 02:43:32,094 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 02:43:32] "GET /api/expenses/summary HTTP/1.1" 200 -
+2026-02-28 02:43:32,301 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 02:43:32] "GET /api/activity HTTP/1.1" 200 -
+2026-02-28 02:43:32,435 - __main__ - ERROR - Failed to read latest expense month: 2026 (HY000): SSL connection error: error:03000072:digital envelope routines::decode error
+2026-02-28 20:40:46,864 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://192.168.1.5:8001
+2026-02-28 20:40:46,865 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-02-28 20:40:46,867 - werkzeug - INFO -  * Restarting with stat
+2026-02-28 20:40:49,605 - werkzeug - WARNING -  * Debugger is active!
+2026-02-28 20:40:49,611 - werkzeug - INFO -  * Debugger PIN: 141-804-700
+2026-02-28 22:56:32,888 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://192.168.1.5:8001
+2026-02-28 22:56:32,888 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-02-28 22:56:32,939 - werkzeug - INFO -  * Restarting with stat
+2026-02-28 22:56:35,452 - werkzeug - WARNING -  * Debugger is active!
+2026-02-28 22:56:35,457 - werkzeug - INFO -  * Debugger PIN: 141-804-700
+2026-02-28 23:51:10,770 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://192.168.1.5:8001
+2026-02-28 23:51:10,770 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-02-28 23:51:11,352 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:51:11] "GET /api/health HTTP/1.1" 200 -
+2026-02-28 23:51:11,918 - __main__ - WARNING - Login failed: Incorrect password for owner
+2026-02-28 23:51:11,919 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:51:11] "[31m[1mPOST /api/auth/login HTTP/1.1[0m" 401 -
+2026-02-28 23:55:46,566 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://192.168.1.5:8001
+2026-02-28 23:55:46,567 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-02-28 23:55:46,647 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:55:46] "GET /api/health HTTP/1.1" 200 -
+2026-02-28 23:55:47,241 - __main__ - INFO - Login successful for user: owner
+2026-02-28 23:55:47,243 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:55:47] "POST /api/auth/login HTTP/1.1" 200 -
+2026-02-28 23:55:47,412 - __main__ - WARNING - Login failed: Incorrect password for owner
+2026-02-28 23:55:47,412 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:55:47] "[31m[1mPOST /api/auth/login HTTP/1.1[0m" 401 -
+2026-02-28 23:55:47,606 - __main__ - WARNING - Login failed: Incorrect password for owner
+2026-02-28 23:55:47,607 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:55:47] "[31m[1mPOST /api/auth/login HTTP/1.1[0m" 401 -
+2026-02-28 23:55:47,791 - __main__ - WARNING - Login failed: Incorrect password for owner
+2026-02-28 23:55:47,791 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:55:47] "[31m[1mPOST /api/auth/login HTTP/1.1[0m" 401 -
+2026-02-28 23:55:47,988 - __main__ - WARNING - Login failed: Incorrect password for owner
+2026-02-28 23:55:47,989 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:55:47] "[31m[1mPOST /api/auth/login HTTP/1.1[0m" 401 -
+2026-02-28 23:55:48,267 - __main__ - INFO - Login successful for user: admin
+2026-02-28 23:55:48,268 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:55:48] "POST /api/auth/login HTTP/1.1" 200 -
+2026-02-28 23:55:48,484 - __main__ - INFO - Login successful for user: staff
+2026-02-28 23:55:48,485 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:55:48] "POST /api/auth/login HTTP/1.1" 200 -
+2026-02-28 23:56:19,745 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://192.168.1.5:8001
+2026-02-28 23:56:19,745 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-02-28 23:56:20,055 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/health HTTP/1.1" 200 -
+2026-02-28 23:56:20,403 - __main__ - INFO - Login successful for user: owner
+2026-02-28 23:56:20,405 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "POST /api/auth/login HTTP/1.1" 200 -
+2026-02-28 23:56:20,524 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/expenses/summary HTTP/1.1" 200 -
+2026-02-28 23:56:20,543 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-02-28 23:56:20,543 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-02-28 23:56:20,543 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/budgets?month=2026-03 HTTP/1.1" 200 -
+2026-02-28 23:56:20,544 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/analytics/trends?interval=monthly&category=all&month=2026-03 HTTP/1.1" 200 -
+2026-02-28 23:56:20,547 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/analytics/monthly HTTP/1.1" 200 -
+2026-02-28 23:56:20,561 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-02-28 23:56:20,583 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/activity HTTP/1.1" 200 -
+2026-02-28 23:56:20,600 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-02-28 23:56:20,601 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/expenses/summary HTTP/1.1" 200 -
+2026-02-28 23:56:20,601 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/budgets?month=2026-03 HTTP/1.1" 200 -
+2026-02-28 23:56:20,605 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-02-28 23:56:20,608 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/analytics/trends?interval=monthly&category=all&month=2026-03 HTTP/1.1" 200 -
+2026-02-28 23:56:20,610 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/activity HTTP/1.1" 200 -
+2026-02-28 23:56:20,616 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/analytics/monthly HTTP/1.1" 200 -
+2026-02-28 23:56:20,619 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-02-28 23:56:20,636 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-02-28 23:56:20,637 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-02-28 23:56:20,637 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/expenses/summary HTTP/1.1" 200 -
+2026-02-28 23:56:20,638 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/budgets?month=2026-03 HTTP/1.1" 200 -
+2026-02-28 23:56:20,640 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/analytics/trends?interval=monthly&category=all&month=2026-03 HTTP/1.1" 200 -
+2026-02-28 23:56:20,646 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/activity HTTP/1.1" 200 -
+2026-02-28 23:56:20,647 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/analytics/monthly HTTP/1.1" 200 -
+2026-02-28 23:56:20,650 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-02-28 23:56:20,668 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/expenses/summary HTTP/1.1" 200 -
+2026-02-28 23:56:20,669 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-02-28 23:56:20,670 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-02-28 23:56:20,670 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/budgets?month=2026-03 HTTP/1.1" 200 -
+2026-02-28 23:56:20,678 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/analytics/trends?interval=monthly&category=all&month=2026-03 HTTP/1.1" 200 -
+2026-02-28 23:56:20,678 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/activity HTTP/1.1" 200 -
+2026-02-28 23:56:20,679 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/analytics/monthly HTTP/1.1" 200 -
+2026-02-28 23:56:20,684 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-02-28 23:56:20,693 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-02-28 23:56:20,693 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/budgets?month=2026-03 HTTP/1.1" 200 -
+2026-02-28 23:56:20,705 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/expenses/summary HTTP/1.1" 200 -
+2026-02-28 23:56:20,708 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-02-28 23:56:20,710 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/activity HTTP/1.1" 200 -
+2026-02-28 23:56:20,711 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/analytics/trends?interval=monthly&category=all&month=2026-03 HTTP/1.1" 200 -
+2026-02-28 23:56:20,715 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/analytics/monthly HTTP/1.1" 200 -
+2026-02-28 23:56:20,716 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-02-28 23:56:20,730 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-02-28 23:56:20,732 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/expenses/summary HTTP/1.1" 200 -
+2026-02-28 23:56:20,736 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-02-28 23:56:20,737 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/budgets?month=2026-03 HTTP/1.1" 200 -
+2026-02-28 23:56:20,737 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/analytics/trends?interval=monthly&category=all&month=2026-03 HTTP/1.1" 200 -
+2026-02-28 23:56:20,739 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/activity HTTP/1.1" 200 -
+2026-02-28 23:56:20,744 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/analytics/monthly HTTP/1.1" 200 -
+2026-02-28 23:56:20,746 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-02-28 23:56:20,763 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/expenses/summary HTTP/1.1" 200 -
+2026-02-28 23:56:20,765 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/budgets?month=2026-03 HTTP/1.1" 200 -
+2026-02-28 23:56:20,765 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-02-28 23:56:20,765 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-02-28 23:56:20,768 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/analytics/trends?interval=monthly&category=all&month=2026-03 HTTP/1.1" 200 -
+2026-02-28 23:56:20,769 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/activity HTTP/1.1" 200 -
+2026-02-28 23:56:20,775 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/analytics/monthly HTTP/1.1" 200 -
+2026-02-28 23:56:20,777 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-02-28 23:56:20,793 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-02-28 23:56:20,793 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/expenses/summary HTTP/1.1" 200 -
+2026-02-28 23:56:20,794 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/budgets?month=2026-03 HTTP/1.1" 200 -
+2026-02-28 23:56:20,796 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-02-28 23:56:20,801 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/analytics/trends?interval=monthly&category=all&month=2026-03 HTTP/1.1" 200 -
+2026-02-28 23:56:20,801 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/activity HTTP/1.1" 200 -
+2026-02-28 23:56:20,803 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/analytics/monthly HTTP/1.1" 200 -
+2026-02-28 23:56:20,808 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-02-28 23:56:20,821 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-02-28 23:56:20,823 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/expenses/summary HTTP/1.1" 200 -
+2026-02-28 23:56:20,824 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/budgets?month=2026-03 HTTP/1.1" 200 -
+2026-02-28 23:56:20,827 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-02-28 23:56:20,827 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/activity HTTP/1.1" 200 -
+2026-02-28 23:56:20,827 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/analytics/trends?interval=monthly&category=all&month=2026-03 HTTP/1.1" 200 -
+2026-02-28 23:56:20,827 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/analytics/monthly HTTP/1.1" 200 -
+2026-02-28 23:56:20,839 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-02-28 23:56:20,853 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/expenses/summary HTTP/1.1" 200 -
+2026-02-28 23:56:20,854 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/budgets?month=2026-03 HTTP/1.1" 200 -
+2026-02-28 23:56:20,856 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-02-28 23:56:20,857 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-02-28 23:56:20,860 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/analytics/trends?interval=monthly&category=all&month=2026-03 HTTP/1.1" 200 -
+2026-02-28 23:56:20,860 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/analytics/monthly HTTP/1.1" 200 -
+2026-02-28 23:56:20,860 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-02-28 23:56:20,860 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/activity HTTP/1.1" 200 -
+2026-02-28 23:56:20,885 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/expenses/summary HTTP/1.1" 200 -
+2026-02-28 23:56:20,886 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-02-28 23:56:20,887 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/budgets?month=2026-03 HTTP/1.1" 200 -
+2026-02-28 23:56:20,892 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-02-28 23:56:20,892 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/analytics/trends?interval=monthly&category=all&month=2026-03 HTTP/1.1" 200 -
+2026-02-28 23:56:20,894 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/activity HTTP/1.1" 200 -
+2026-02-28 23:56:20,895 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/analytics/monthly HTTP/1.1" 200 -
+2026-02-28 23:56:20,899 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-02-28 23:56:20,909 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-02-28 23:56:20,909 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-02-28 23:56:20,909 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/expenses/summary HTTP/1.1" 200 -
+2026-02-28 23:56:20,909 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/budgets?month=2026-03 HTTP/1.1" 200 -
+2026-02-28 23:56:20,921 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/analytics/trends?interval=monthly&category=all&month=2026-03 HTTP/1.1" 200 -
+2026-02-28 23:56:20,928 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/activity HTTP/1.1" 200 -
+2026-02-28 23:56:20,930 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/analytics/monthly HTTP/1.1" 200 -
+2026-02-28 23:56:20,932 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-02-28 23:56:20,944 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-02-28 23:56:20,944 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/budgets?month=2026-03 HTTP/1.1" 200 -
+2026-02-28 23:56:20,944 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/expenses/summary HTTP/1.1" 200 -
+2026-02-28 23:56:20,955 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-02-28 23:56:20,958 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/analytics/trends?interval=monthly&category=all&month=2026-03 HTTP/1.1" 200 -
+2026-02-28 23:56:20,959 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/activity HTTP/1.1" 200 -
+2026-02-28 23:56:20,960 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/analytics/monthly HTTP/1.1" 200 -
+2026-02-28 23:56:20,964 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-02-28 23:56:20,979 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-02-28 23:56:20,983 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-02-28 23:56:20,984 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/expenses/summary HTTP/1.1" 200 -
+2026-02-28 23:56:20,986 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/analytics/trends?interval=monthly&category=all&month=2026-03 HTTP/1.1" 200 -
+2026-02-28 23:56:20,986 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/budgets?month=2026-03 HTTP/1.1" 200 -
+2026-02-28 23:56:20,994 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/analytics/monthly HTTP/1.1" 200 -
+2026-02-28 23:56:20,994 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/activity HTTP/1.1" 200 -
+2026-02-28 23:56:20,994 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:20] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-02-28 23:56:21,019 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/expenses/summary HTTP/1.1" 200 -
+2026-02-28 23:56:21,019 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-02-28 23:56:21,021 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/budgets?month=2026-03 HTTP/1.1" 200 -
+2026-02-28 23:56:21,025 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-02-28 23:56:21,027 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/analytics/trends?interval=monthly&category=all&month=2026-03 HTTP/1.1" 200 -
+2026-02-28 23:56:21,028 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/activity HTTP/1.1" 200 -
+2026-02-28 23:56:21,028 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/analytics/monthly HTTP/1.1" 200 -
+2026-02-28 23:56:21,038 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-02-28 23:56:21,053 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-02-28 23:56:21,055 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/expenses/summary HTTP/1.1" 200 -
+2026-02-28 23:56:21,056 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-02-28 23:56:21,059 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/budgets?month=2026-03 HTTP/1.1" 200 -
+2026-02-28 23:56:21,061 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/analytics/trends?interval=monthly&category=all&month=2026-03 HTTP/1.1" 200 -
+2026-02-28 23:56:21,063 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/activity HTTP/1.1" 200 -
+2026-02-28 23:56:21,066 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/analytics/monthly HTTP/1.1" 200 -
+2026-02-28 23:56:21,070 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-02-28 23:56:21,090 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/budgets?month=2026-03 HTTP/1.1" 200 -
+2026-02-28 23:56:21,090 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/expenses/summary HTTP/1.1" 200 -
+2026-02-28 23:56:21,092 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-02-28 23:56:21,094 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-02-28 23:56:21,095 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/analytics/trends?interval=monthly&category=all&month=2026-03 HTTP/1.1" 200 -
+2026-02-28 23:56:21,100 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/activity HTTP/1.1" 200 -
+2026-02-28 23:56:21,100 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/analytics/monthly HTTP/1.1" 200 -
+2026-02-28 23:56:21,105 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-02-28 23:56:21,125 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-02-28 23:56:21,126 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/budgets?month=2026-03 HTTP/1.1" 200 -
+2026-02-28 23:56:21,129 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/analytics/trends?interval=monthly&category=all&month=2026-03 HTTP/1.1" 200 -
+2026-02-28 23:56:21,130 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-02-28 23:56:21,130 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/expenses/summary HTTP/1.1" 200 -
+2026-02-28 23:56:21,134 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/activity HTTP/1.1" 200 -
+2026-02-28 23:56:21,138 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/analytics/monthly HTTP/1.1" 200 -
+2026-02-28 23:56:21,141 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-02-28 23:56:21,156 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-02-28 23:56:21,158 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/budgets?month=2026-03 HTTP/1.1" 200 -
+2026-02-28 23:56:21,160 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-02-28 23:56:21,160 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/expenses/summary HTTP/1.1" 200 -
+2026-02-28 23:56:21,160 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/activity HTTP/1.1" 200 -
+2026-02-28 23:56:21,160 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/analytics/trends?interval=monthly&category=all&month=2026-03 HTTP/1.1" 200 -
+2026-02-28 23:56:21,173 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/analytics/monthly HTTP/1.1" 200 -
+2026-02-28 23:56:21,177 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-02-28 23:56:21,195 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/expenses/summary HTTP/1.1" 200 -
+2026-02-28 23:56:21,195 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/budgets?month=2026-03 HTTP/1.1" 200 -
+2026-02-28 23:56:21,195 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-02-28 23:56:21,195 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-02-28 23:56:21,208 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/analytics/trends?interval=monthly&category=all&month=2026-03 HTTP/1.1" 200 -
+2026-02-28 23:56:21,209 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/activity HTTP/1.1" 200 -
+2026-02-28 23:56:21,210 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/analytics/monthly HTTP/1.1" 200 -
+2026-02-28 23:56:21,215 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:56:21] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-02-28 23:57:46,991 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://192.168.1.5:8001
+2026-02-28 23:57:46,991 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-02-28 23:57:47,431 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:57:47] "GET /api/health HTTP/1.1" 200 -
+2026-02-28 23:57:47,778 - __main__ - INFO - Login successful for user: owner
+2026-02-28 23:57:47,778 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:57:47] "POST /api/auth/login HTTP/1.1" 200 -
+2026-02-28 23:57:47,800 - werkzeug - INFO - 127.0.0.1 - - [28/Feb/2026 23:57:47] "GET /api/analytics/monthly HTTP/1.1" 200 -
+2026-03-01 00:14:45,732 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://192.168.1.5:8001
+2026-03-01 00:14:45,732 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-03-01 00:14:46,128 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/health HTTP/1.1" 200 -
+2026-03-01 00:14:46,384 - __main__ - INFO - Login successful for user: owner
+2026-03-01 00:14:46,385 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "POST /api/auth/login HTTP/1.1" 200 -
+2026-03-01 00:14:46,407 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/expenses/summary HTTP/1.1" 200 -
+2026-03-01 00:14:46,407 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-03-01 00:14:46,411 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/budgets?month=2026-03 HTTP/1.1" 200 -
+2026-03-01 00:14:46,412 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-03-01 00:14:46,419 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/activity HTTP/1.1" 200 -
+2026-03-01 00:14:46,420 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/analytics/monthly HTTP/1.1" 200 -
+2026-03-01 00:14:46,425 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-03-01 00:14:46,446 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/expenses/summary HTTP/1.1" 200 -
+2026-03-01 00:14:46,446 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-03-01 00:14:46,448 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-03-01 00:14:46,448 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/budgets?month=2026-03 HTTP/1.1" 200 -
+2026-03-01 00:14:46,452 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/activity HTTP/1.1" 200 -
+2026-03-01 00:14:46,456 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/analytics/monthly HTTP/1.1" 200 -
+2026-03-01 00:14:46,460 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-03-01 00:14:46,475 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/expenses/summary HTTP/1.1" 200 -
+2026-03-01 00:14:46,476 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-03-01 00:14:46,476 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/budgets?month=2026-03 HTTP/1.1" 200 -
+2026-03-01 00:14:46,478 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-03-01 00:14:46,479 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/activity HTTP/1.1" 200 -
+2026-03-01 00:14:46,485 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/analytics/monthly HTTP/1.1" 200 -
+2026-03-01 00:14:46,486 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-03-01 00:14:46,501 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-03-01 00:14:46,501 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/expenses/summary HTTP/1.1" 200 -
+2026-03-01 00:14:46,503 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/budgets?month=2026-03 HTTP/1.1" 200 -
+2026-03-01 00:14:46,509 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-03-01 00:14:46,509 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/activity HTTP/1.1" 200 -
+2026-03-01 00:14:46,510 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/analytics/monthly HTTP/1.1" 200 -
+2026-03-01 00:14:46,515 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-03-01 00:14:46,530 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/expenses/summary HTTP/1.1" 200 -
+2026-03-01 00:14:46,531 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-03-01 00:14:46,532 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/budgets?month=2026-03 HTTP/1.1" 200 -
+2026-03-01 00:14:46,533 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-03-01 00:14:46,539 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/activity HTTP/1.1" 200 -
+2026-03-01 00:14:46,541 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/analytics/monthly HTTP/1.1" 200 -
+2026-03-01 00:14:46,543 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-03-01 00:14:46,559 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-03-01 00:14:46,562 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/expenses/summary HTTP/1.1" 200 -
+2026-03-01 00:14:46,564 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/budgets?month=2026-03 HTTP/1.1" 200 -
+2026-03-01 00:14:46,565 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-03-01 00:14:46,566 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/activity HTTP/1.1" 200 -
+2026-03-01 00:14:46,571 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/analytics/monthly HTTP/1.1" 200 -
+2026-03-01 00:14:46,575 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-03-01 00:14:46,591 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/expenses/summary HTTP/1.1" 200 -
+2026-03-01 00:14:46,591 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-03-01 00:14:46,595 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/activity HTTP/1.1" 200 -
+2026-03-01 00:14:46,595 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-03-01 00:14:46,595 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/budgets?month=2026-03 HTTP/1.1" 200 -
+2026-03-01 00:14:46,602 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/analytics/monthly HTTP/1.1" 200 -
+2026-03-01 00:14:46,604 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-03-01 00:14:46,619 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/expenses/summary HTTP/1.1" 200 -
+2026-03-01 00:14:46,620 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-03-01 00:14:46,621 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/budgets?month=2026-03 HTTP/1.1" 200 -
+2026-03-01 00:14:46,625 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-03-01 00:14:46,629 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/activity HTTP/1.1" 200 -
+2026-03-01 00:14:46,632 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/analytics/monthly HTTP/1.1" 200 -
+2026-03-01 00:14:46,633 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-03-01 00:14:46,650 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-03-01 00:14:46,652 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/expenses/summary HTTP/1.1" 200 -
+2026-03-01 00:14:46,652 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/budgets?month=2026-03 HTTP/1.1" 200 -
+2026-03-01 00:14:46,653 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-03-01 00:14:46,662 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/activity HTTP/1.1" 200 -
+2026-03-01 00:14:46,665 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/analytics/monthly HTTP/1.1" 200 -
+2026-03-01 00:14:46,668 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-03-01 00:14:46,688 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/expenses/summary HTTP/1.1" 200 -
+2026-03-01 00:14:46,688 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-03-01 00:14:46,693 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/budgets?month=2026-03 HTTP/1.1" 200 -
+2026-03-01 00:14:46,701 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-03-01 00:14:46,702 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/activity HTTP/1.1" 200 -
+2026-03-01 00:14:46,715 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-03-01 00:14:46,717 - werkzeug - INFO - 127.0.0.1 - - [01/Mar/2026 00:14:46] "GET /api/analytics/monthly HTTP/1.1" 200 -
+2026-03-01 00:24:48,295 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://192.168.1.5:8001
+2026-03-01 00:24:48,296 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-03-01 01:53:50,529 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://192.168.1.5:8001
+2026-03-01 01:53:50,530 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-03-01 02:44:47,114 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://192.168.1.5:8001
+2026-03-01 02:44:47,114 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-03-01 03:55:58,561 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://192.168.1.5:8001
+2026-03-01 03:55:58,562 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-03-01 04:00:57,910 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://192.168.1.5:8001
+2026-03-01 04:00:57,910 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-03-01 10:59:09,331 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://192.168.1.3:8001
+2026-03-01 10:59:09,378 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-03-01 13:31:26,760 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://192.168.1.3:8001
+2026-03-01 13:31:26,762 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-03-01 15:00:47,743 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://192.168.1.3:8001
+2026-03-01 15:00:47,743 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-03-03 22:48:00,047 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://192.168.1.5:8001
+2026-03-03 22:48:00,063 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-03-03 22:52:28,362 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://192.168.1.5:8001
+2026-03-03 22:52:28,363 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-03-03 22:57:21,100 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://192.168.1.5:8001
+2026-03-03 22:57:21,101 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-03-03 22:59:29,867 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 22:59:29] "OPTIONS /api/auth/login HTTP/1.1" 200 -
+2026-03-03 22:59:34,265 - __main__ - ERROR - Database connection error: 2003 (HY000): Can't connect to MySQL server on 'localhost:3306' (10061)
+2026-03-03 22:59:34,265 - __main__ - ERROR - CRITICAL LOGIN ERROR: 2003 (HY000): Can't connect to MySQL server on 'localhost:3306' (10061)
+2026-03-03 22:59:34,388 - __main__ - ERROR - Traceback (most recent call last):
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\mysql\connector\connection_cext.py", line 354, in _open_connection
+    self._cmysql.connect(**cnx_kwargs)
+_mysql_connector.MySQLInterfaceError: Can't connect to MySQL server on 'localhost:3306' (10061)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\sir gem\Desktop\CAPSTONE 1 & 2\SMARTFORECAST\app\backend\server.py", line 1071, in login
+    db_conn = get_db_connection()
+              ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\Desktop\CAPSTONE 1 & 2\SMARTFORECAST\app\backend\server.py", line 96, in get_db_connection
+    conn = _open_db_connection()
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\Desktop\CAPSTONE 1 & 2\SMARTFORECAST\app\backend\server.py", line 71, in _open_db_connection
+    return mysql.connector.connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\mysql\connector\pooling.py", line 322, in connect
+    return CMySQLConnection(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\mysql\connector\connection_cext.py", line 142, in __init__
+    self.connect(**kwargs)
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\mysql\connector\abstracts.py", line 1604, in connect
+    self._open_connection()
+  File "C:\Users\sir gem\AppData\Local\Programs\Python\Python312\Lib\site-packages\mysql\connector\connection_cext.py", line 360, in _open_connection
+    raise get_mysql_exception(
+mysql.connector.errors.DatabaseError: 2003 (HY000): Can't connect to MySQL server on 'localhost:3306' (10061)
+
+2026-03-03 22:59:34,391 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 22:59:34] "[35m[1mPOST /api/auth/login HTTP/1.1[0m" 500 -
+2026-03-03 23:09:56,701 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:09:56] "OPTIONS /api/auth/login HTTP/1.1" 200 -
+2026-03-03 23:09:57,508 - __main__ - INFO - Login successful for user: owner
+2026-03-03 23:09:57,516 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:09:57] "POST /api/auth/login HTTP/1.1" 200 -
+2026-03-03 23:09:58,451 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:09:58] "OPTIONS /api/predictions/next-3 HTTP/1.1" 200 -
+2026-03-03 23:09:59,011 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:09:59] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-03-03 23:09:59,036 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:09:59] "OPTIONS /api/expenses/summary HTTP/1.1" 200 -
+2026-03-03 23:09:59,345 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:09:59] "OPTIONS /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-03-03 23:09:59,346 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:09:59] "OPTIONS /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-03-03 23:09:59,346 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:09:59] "OPTIONS /api/activity HTTP/1.1" 200 -
+2026-03-03 23:09:59,347 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:09:59] "OPTIONS /api/budgets?month=2026-03 HTTP/1.1" 200 -
+2026-03-03 23:09:59,348 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:09:59] "OPTIONS /api/predictions/metrics/latest?month=2026-03&limit=8 HTTP/1.1" 200 -
+2026-03-03 23:09:59,349 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:09:59] "OPTIONS /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-03-03 23:09:59,654 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:09:59] "OPTIONS /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-03-03 23:09:59,659 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:09:59] "OPTIONS /api/activity HTTP/1.1" 200 -
+2026-03-03 23:09:59,665 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:09:59] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-03-03 23:09:59,667 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:09:59] "OPTIONS /api/budgets?month=2026-03 HTTP/1.1" 200 -
+2026-03-03 23:09:59,674 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:09:59] "OPTIONS /api/predictions/metrics/latest?month=2026-03&limit=8 HTTP/1.1" 200 -
+2026-03-03 23:09:59,676 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:09:59] "GET /api/expenses/summary HTTP/1.1" 200 -
+2026-03-03 23:09:59,973 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:09:59] "GET /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-03-03 23:09:59,975 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:09:59] "GET /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-03-03 23:09:59,989 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:09:59] "GET /api/activity HTTP/1.1" 200 -
+2026-03-03 23:09:59,996 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:09:59] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-03-03 23:10:00,012 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:00] "GET /api/budgets?month=2026-03 HTTP/1.1" 200 -
+2026-03-03 23:10:00,020 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:00] "GET /api/predictions/metrics/latest?month=2026-03&limit=8 HTTP/1.1" 200 -
+2026-03-03 23:10:00,290 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:00] "GET /api/expenses/summary HTTP/1.1" 200 -
+2026-03-03 23:10:00,290 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:00] "GET /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-03-03 23:10:00,323 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:00] "GET /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-03-03 23:10:00,332 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:00] "GET /api/activity HTTP/1.1" 200 -
+2026-03-03 23:10:00,332 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:00] "GET /api/budgets?month=2026-03 HTTP/1.1" 200 -
+2026-03-03 23:10:00,340 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:00] "GET /api/predictions/metrics/latest?month=2026-03&limit=8 HTTP/1.1" 200 -
+2026-03-03 23:10:05,635 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:05] "OPTIONS /api/predictions/next-3 HTTP/1.1" 200 -
+2026-03-03 23:10:05,908 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:05] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-03-03 23:10:05,953 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:05] "OPTIONS /api/expenses HTTP/1.1" 200 -
+2026-03-03 23:10:06,244 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:06] "GET /api/expenses HTTP/1.1" 200 -
+2026-03-03 23:10:34,164 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:34] "OPTIONS /api/predictions/next-3 HTTP/1.1" 200 -
+2026-03-03 23:10:34,475 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:34] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-03-03 23:10:34,728 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:34] "OPTIONS /api/expenses/summary HTTP/1.1" 200 -
+2026-03-03 23:10:34,801 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:34] "OPTIONS /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-03-03 23:10:34,802 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:34] "OPTIONS /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-03-03 23:10:34,804 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:34] "OPTIONS /api/activity HTTP/1.1" 200 -
+2026-03-03 23:10:34,809 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:34] "OPTIONS /api/budgets?month=2026-03 HTTP/1.1" 200 -
+2026-03-03 23:10:34,811 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:34] "OPTIONS /api/predictions/metrics/latest?month=2026-03&limit=8 HTTP/1.1" 200 -
+2026-03-03 23:10:35,041 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:35] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-03-03 23:10:35,119 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:35] "OPTIONS /api/expenses/summary HTTP/1.1" 200 -
+2026-03-03 23:10:35,120 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:35] "OPTIONS /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-03-03 23:10:35,121 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:35] "OPTIONS /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-03-03 23:10:35,122 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:35] "OPTIONS /api/activity HTTP/1.1" 200 -
+2026-03-03 23:10:35,124 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:35] "OPTIONS /api/budgets?month=2026-03 HTTP/1.1" 200 -
+2026-03-03 23:10:35,353 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:35] "OPTIONS /api/predictions/metrics/latest?month=2026-03&limit=8 HTTP/1.1" 200 -
+2026-03-03 23:10:35,441 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:35] "GET /api/expenses/summary HTTP/1.1" 200 -
+2026-03-03 23:10:35,451 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:35] "GET /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-03-03 23:10:35,454 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:35] "GET /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-03-03 23:10:35,455 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:35] "GET /api/activity HTTP/1.1" 200 -
+2026-03-03 23:10:35,461 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:35] "GET /api/budgets?month=2026-03 HTTP/1.1" 200 -
+2026-03-03 23:10:35,675 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:35] "GET /api/predictions/metrics/latest?month=2026-03&limit=8 HTTP/1.1" 200 -
+2026-03-03 23:10:35,785 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:35] "GET /api/expenses/summary HTTP/1.1" 200 -
+2026-03-03 23:10:35,788 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:35] "GET /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-03-03 23:10:35,791 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:35] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-03-03 23:10:35,791 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:35] "GET /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-03-03 23:10:35,797 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:35] "GET /api/activity HTTP/1.1" 200 -
+2026-03-03 23:10:35,991 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:35] "GET /api/budgets?month=2026-03 HTTP/1.1" 200 -
+2026-03-03 23:10:36,101 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:36] "GET /api/predictions/metrics/latest?month=2026-03&limit=8 HTTP/1.1" 200 -
+2026-03-03 23:10:41,801 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:41] "OPTIONS /api/predictions/next-3 HTTP/1.1" 200 -
+2026-03-03 23:10:42,062 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:42] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-03-03 23:10:42,117 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:42] "OPTIONS /api/analytics/monthly HTTP/1.1" 200 -
+2026-03-03 23:10:42,369 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:42] "OPTIONS /api/predictions/latest?month=2026-03 HTTP/1.1" 200 -
+2026-03-03 23:10:42,379 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:42] "GET /api/analytics/monthly HTTP/1.1" 200 -
+2026-03-03 23:10:42,442 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:42] "GET /api/predictions/latest?month=2026-03 HTTP/1.1" 200 -
+2026-03-03 23:10:47,172 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:47] "OPTIONS /api/predictions/next-3 HTTP/1.1" 200 -
+2026-03-03 23:10:47,501 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:47] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-03-03 23:10:47,737 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:47] "OPTIONS /api/expenses/summary HTTP/1.1" 200 -
+2026-03-03 23:10:47,836 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:47] "OPTIONS /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-03-03 23:10:47,837 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:47] "OPTIONS /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-03-03 23:10:47,838 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:47] "OPTIONS /api/activity HTTP/1.1" 200 -
+2026-03-03 23:10:47,841 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:47] "OPTIONS /api/budgets?month=2026-03 HTTP/1.1" 200 -
+2026-03-03 23:10:47,844 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:47] "OPTIONS /api/predictions/metrics/latest?month=2026-03&limit=8 HTTP/1.1" 200 -
+2026-03-03 23:10:48,058 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:48] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-03-03 23:10:48,153 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:48] "GET /api/expenses/summary HTTP/1.1" 200 -
+2026-03-03 23:10:48,153 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:48] "GET /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-03-03 23:10:48,153 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:48] "GET /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-03-03 23:10:48,167 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:48] "GET /api/activity HTTP/1.1" 200 -
+2026-03-03 23:10:48,176 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:48] "GET /api/budgets?month=2026-03 HTTP/1.1" 200 -
+2026-03-03 23:10:48,379 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:48] "GET /api/predictions/metrics/latest?month=2026-03&limit=8 HTTP/1.1" 200 -
+2026-03-03 23:10:48,469 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:48] "GET /api/expenses/summary HTTP/1.1" 200 -
+2026-03-03 23:10:48,486 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:48] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-03-03 23:10:48,509 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:48] "GET /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-03-03 23:10:48,510 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:48] "GET /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-03-03 23:10:48,513 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:48] "GET /api/activity HTTP/1.1" 200 -
+2026-03-03 23:10:48,691 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:48] "GET /api/budgets?month=2026-03 HTTP/1.1" 200 -
+2026-03-03 23:10:48,808 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:10:48] "GET /api/predictions/metrics/latest?month=2026-03&limit=8 HTTP/1.1" 200 -
+2026-03-03 23:11:32,168 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:11:32] "OPTIONS /api/auth/login HTTP/1.1" 200 -
+2026-03-03 23:11:32,595 - __main__ - WARNING - Login failed: Incorrect password for admin
+2026-03-03 23:11:32,596 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:11:32] "[31m[1mPOST /api/auth/login HTTP/1.1[0m" 401 -
+2026-03-03 23:11:40,554 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:11:40] "OPTIONS /api/auth/login HTTP/1.1" 200 -
+2026-03-03 23:11:41,063 - __main__ - WARNING - Login failed: Incorrect password for admin
+2026-03-03 23:11:41,064 - werkzeug - INFO - 127.0.0.1 - - [03/Mar/2026 23:11:41] "[31m[1mPOST /api/auth/login HTTP/1.1[0m" 401 -
+2026-03-03 23:19:19,905 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://192.168.1.5:8001
+2026-03-03 23:19:19,906 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-03-06 22:24:03,704 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://192.168.1.3:8001
+2026-03-06 22:24:03,704 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-03-08 18:23:29,676 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://192.168.1.5:8001
+2026-03-08 18:23:29,677 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-03-09 21:36:57,044 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://192.168.1.5:8001
+2026-03-09 21:36:57,045 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-03-10 22:51:49,609 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://192.168.1.6:8001
+2026-03-10 22:51:49,609 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-03-11 21:38:27,224 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://192.168.1.5:8001
+2026-03-11 21:38:27,225 - werkzeug - INFO - [33mPress CTRL+C to quit[0m

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Expense Analytics Dashboard</title>
+    <script src="https://grxvityhj.github.io/iconsax/script.js"></script>
+    <link rel="stylesheet" href="/admin/css/admin_dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/js/inventory_expense_chart.js" defer></script>
+    <link rel = "stylesheet" href="/admin/css/style.css">
+</head>
+<body>
+    <!--navbar-->
+    <nav class="navbar modern-navbar">
+      <div class="navbar-section navbar-section--left">
+        <div class="brand-group">
+          <span class="brand-icon">
+            <i class="iconsax" type="bold" icon="box-1"></i>
+          </span>
+          <span class="brand-title">Admin Dashboard</span>
+        </div>
+        <span class="brand-desc">System Overview and recent activity</span>
+      </div>
+      <div class="navbar-section navbar-section--right">
+        <span class="system-online-indicator">
+          <span class="system-online-dot"></span>
+          <span class="system-online-text">System Online</span>
+        </span>
+      </div>
+    </nav>
+  <!--main-->
+    <main class="main-content">
+        <section class="analytics-overview">
+            <div class="cards-grid">
+                <div class="card1" id="card-predicted-expenses" aria-label="Total Predicted Expenses">
+                    <div class="title">Total Active Users
+                        <i class="iconsax" type="bold" icon="user-round-users-1"></i>
+                    </div>
+                    <div class="box-placeholder" role="img" aria-hidden="true">247</div>
+                    <p>+12% from last month</p>
+                </div>
+
+                <div class="card2" id="card-top-category" aria-label="Top Spending Category">
+                    <div class="title">Last Import Date
+                        <i class="iconsax" type="bold" icon="clipboard-import"></i>
+                    </div>
+                    <div class="box-placeholder" role="img" aria-hidden="true">Successfully Imported</div>
+                    <P>2 Hours Ago by User Name</P>
+                </div>
+
+                <div class="card1" id="card-most-costly-product" aria-label="Most Costly Product">
+                    <div class="title">Forecast Accuracy
+                        <i class="iconsax" type="bold" icon="radial-chart"></i>
+                    </div>
+                    <div class="box-placeholder" role="img" aria-hidden="true">93%</div>
+                    <p>+2% from the last week</p>
+                </div>
+
+                <div class="card2" id="card-overall-trend" aria-label="Overall Trend">
+                    <div class="title">Last Backup
+                        <i class="iconsax" type="bold" icon="driver-2"></i>
+                    </div>
+                    <div class="box-placeholder" role="img" aria-hidden="true">Successfully Backup</div>
+                    <p>Yesterday 03:00AM</p>
+                </div>
+            </div>
+        </section>
+    <section class="charts-and-insights-container">
+      <!-- ================= DASHBOARD ================= -->
+  <section id="dashboard" class="tab-section active">
+    <div class="grid">
+      <div class="card">
+        <h3>Forecast Accuracy Over Time</h3>
+        <p class="subtitle">Monthly accuracy percentage</p>
+        <canvas id="forecastChart"></canvas>
+      </div>
+
+      <div class="card">
+        <h3>Recent Notifications</h3>
+
+        <div class="notification success">
+          <i class="iconsax" icon-name="tick-circle"></i>
+          Daily backup completed successfully at 03:00 AM
+        </div>
+
+        <div class="notification success">
+          <i class="iconsax" icon-name="user-add"></i>
+          New user registration: john.doe@gmail.com
+        </div>
+
+        <div class="notification warning">
+          <i class="iconsax" icon-name="warning-2"></i>
+          High memory usage detected (85% capacity)
+        </div>
+      </div>
+    </div>
+  </section>
+    </main>
+  <!--sidebar-->    
+    <aside class="sidebar">
+        <!--Sidebar Header -->
+        <header class ="sidebar-header">
+            <img src ="/assets/Logo smartforecast.png" alt = "Smartforecast" class = "logo">
+                <button class="sidebar-toggle">
+                  <i class="iconsax" type="bold" icon="grid-4"></i>
+                </button>
+        </header>
+        <div class ="sidebar-content">
+            <!--searh form -->
+            <form action="#" class="search-form">
+                <span class="search-icon">
+                    <i class="iconsax" type="linear" stroke-width="1.5" icon="search-1"></i>
+                <input type="search" placeholder="Search..." required />
+                </span>
+            </form>
+        <div class="menu-section-title">
+            <p>Main Navigation</p>
+        </div>
+            <!-- Menu list-->
+            <ul class="menu-list">
+                <li class="menu item">
+                    <a href="admin_dashboard.html" class="menu-link active">
+                        <i class="iconsax" type="bold" icon="home-1"></i>
+                        <span class="menu-label">Dashboard</span>
+                    </a>
+                </li>
+                <li class="menu item">
+                    <a href="/html/Inventory_expense_analytics.html" class="menu-link">
+                        <i class="iconsax" type="bold" icon="shop"></i>
+                        <span class="menu-label">View Store</span>
+                    </a>
+                </li>
+                <li class="menu item">
+                    <a href="Users_Management.html" class="menu-link">
+                        <i class="iconsax" type="bold" icon="user-round-users-1"></i>
+                        <span class="menu-label">User Management</span>
+                    </a>
+                </li>
+                <li class="menu item">
+                    <a href="Import_Management.html" class="menu-link">
+                        <i class="iconsax" type="bold" icon="clipboard-import"></i>
+                        <span class="menu-label">Import Management</span>
+                    </a>
+                </li>
+                <li class="menu item">
+                    <a href="Backup & Restore.html" class="menu-link">
+                        <i class="iconsax" type="bold" icon="driver-refresh"></i>
+                        <span class="menu-label">Backup & Restore</span>
+                    </a>
+                </li>
+                <li class="menu item">
+                    <a href="System_Settings.html" class="menu-link">
+                        <i class="iconsax" type="bold" icon="setting-1"></i>
+                        <span class="menu-label">System Settings</span>
+                    </a>
+                </li>
+                <li class="menu item">
+                    <a href="Logs & Security.html" class="menu-link">
+                        <i class="iconsax" type="bold" icon="security"></i>
+                        <span class="menu-label">Logs & Security</span>
+                    </a>
+                </li>
+            </ul>
+        <!--sidefooter-->
+        <div class="side-footer">
+            <button class ="logout-btn" onclick="logout()">
+                <div class ="logout-icon"></div>
+                <i class="iconsax" type="bold" icon="logout-1"></i>
+                <span class="logout-text">Logout</span>
+            </button>
+        </div>
+    </aside>
+    <script src="/admin/js/admin_dashboard.js"></script>
+</body>
+</html>

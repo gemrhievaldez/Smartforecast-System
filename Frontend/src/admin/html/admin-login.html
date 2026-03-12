@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="/admin/css/admin.css">
+    <script src="https://grxvityhj.github.io/iconsax/script.js"></script>
+</head>
+<body>
+    <img src="/assets/Dashboard.jpg" alt="Dashboard Image" class="dashboard-image">
+    <img src="/assets/LOGO.jpg" alt="SmartForecast Logo" class="logo">
+    <div class="container">
+        <div class="login-content">
+            <a href="admin-login.html" class="button admin">Admin</a>
+            <form onsubmit="login(); return false;">
+                <div class="form-group">
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" name="username" placeholder="Enter your username" required>
+                    <i class="iconsax" type="bold" icon="user-round"></i>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                    <i class="iconsax" type="bold" icon="eye-slash"></i>
+                </div>
+                <a href="Forgot _password.html" class="forgot-password">Forgot password?</a>
+                <button type="submit" class="button login">Log In</button>
+            </form>
+        </div>
+    </div>
+    <script>
+        function resolveApiBase() {
+            const rawProtocol = window.location.protocol || 'http:';
+            const protocol = (rawProtocol === 'http:' || rawProtocol === 'https:') ? rawProtocol : 'http:';
+            const host = window.location.hostname || 'localhost';
+            return `${protocol}//${host}:8001/api`;
+        }
+
+        async function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            try {
+                const response = await fetch(`${resolveApiBase()}/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ username: username, password: password })
+                });
+                const data = await response.json();
+                if (response.ok) {
+                    // Verify it's an admin
+                    if (data.user.role !== 'admin') {
+                        alert('Only admins can access this page');
+                        return;
+                    }
+                    const authToken = (data.access_token || data.token || '');
+                    localStorage.setItem('token', authToken);
+                    localStorage.setItem('access_token', authToken);
+                    if (data.refresh_token) localStorage.setItem('refresh_token', data.refresh_token);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    // Admin redirects to admin dashboard
+                    window.location.href = 'admin_dashboard.html';
+                } else {
+                    alert(data.error || 'Login failed');
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                alert('An error occurred during login');
+            }
+        }
+    </script>
+</body>
+</html>
