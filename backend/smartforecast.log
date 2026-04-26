@@ -19299,3 +19299,102 @@ KeyError: 'months'
 2026-04-09 16:39:40,535 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 16:39:40] "GET /api/budgets?month=2026-01 HTTP/1.1" 200 -
 2026-04-09 16:39:40,880 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 16:39:40] "[33mOPTIONS /api/predictions/metrics/latest?month=2026-01&limit=8 HTTP/1.1[0m" 404 -
 2026-04-09 16:39:41,588 - werkzeug - INFO - 127.0.0.1 - - [09/Apr/2026 16:39:41] "[33mOPTIONS /api/predictions/metrics/latest?month=2026-01&limit=8 HTTP/1.1[0m" 404 -
+2026-04-26 23:36:07,190 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://192.168.1.4:8001
+2026-04-26 23:36:07,200 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-04-26 23:36:22,453 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:36:22] "OPTIONS /api/auth/login HTTP/1.1" 200 -
+2026-04-26 23:36:23,160 - __main__ - INFO - Login: SUCCESS for user 'owner' from 127.0.0.1
+2026-04-26 23:36:23,161 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:36:23] "POST /api/auth/login HTTP/1.1" 200 -
+2026-04-26 23:36:26,370 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:36:26] "OPTIONS /api/predictions/next-3 HTTP/1.1" 200 -
+2026-04-26 23:36:26,824 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:36:26] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-04-26 23:36:27,041 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:36:27] "OPTIONS /api/expenses/summary HTTP/1.1" 200 -
+2026-04-26 23:36:27,353 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:36:27] "OPTIONS /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-04-26 23:36:27,354 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:36:27] "OPTIONS /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-04-26 23:36:27,355 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:36:27] "OPTIONS /api/activity HTTP/1.1" 200 -
+2026-04-26 23:36:27,355 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:36:27] "OPTIONS /api/budgets?month=2026-01 HTTP/1.1" 200 -
+2026-04-26 23:36:27,358 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:36:27] "[33mOPTIONS /api/predictions/metrics/latest?month=2026-01&limit=8 HTTP/1.1[0m" 404 -
+2026-04-26 23:36:27,404 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:36:27] "GET /api/expenses/summary HTTP/1.1" 200 -
+2026-04-26 23:36:27,724 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:36:27] "GET /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-04-26 23:36:27,768 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:36:27] "GET /api/budgets?month=2026-01 HTTP/1.1" 200 -
+2026-04-26 23:36:27,773 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:36:27] "GET /api/activity HTTP/1.1" 200 -
+2026-04-26 23:36:27,778 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:36:27] "GET /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-04-26 23:36:28,027 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:36:28] "[33mOPTIONS /api/predictions/metrics/latest?month=2026-01&limit=8 HTTP/1.1[0m" 404 -
+2026-04-26 23:36:29,044 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:36:29] "[33mOPTIONS /api/predictions/metrics/latest?month=2026-01&limit=8 HTTP/1.1[0m" 404 -
+2026-04-26 23:37:20,263 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:20] "OPTIONS /api/predictions/next-3 HTTP/1.1" 200 -
+2026-04-26 23:37:20,589 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:20] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-04-26 23:37:20,824 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:20] "OPTIONS /api/budgets?month=2026-01 HTTP/1.1" 200 -
+2026-04-26 23:37:21,002 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:21] "OPTIONS /api/predictions/latest?month=2026-01 HTTP/1.1" 200 -
+2026-04-26 23:37:21,002 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:21] "[33mOPTIONS /api/predictions/metrics/latest?month=2026-01&limit=8 HTTP/1.1[0m" 404 -
+2026-04-26 23:37:21,018 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:21] "GET /api/budgets?month=2026-01 HTTP/1.1" 200 -
+2026-04-26 23:37:21,144 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:21] "GET /api/predictions/latest?month=2026-01 HTTP/1.1" 200 -
+2026-04-26 23:37:21,365 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:21] "[33mOPTIONS /api/predictions/metrics/latest?month=2026-01&limit=8 HTTP/1.1[0m" 404 -
+2026-04-26 23:37:22,383 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:22] "[33mOPTIONS /api/predictions/metrics/latest?month=2026-01&limit=8 HTTP/1.1[0m" 404 -
+2026-04-26 23:37:27,229 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:27] "OPTIONS /api/budgets HTTP/1.1" 200 -
+2026-04-26 23:37:27,645 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:27] "POST /api/budgets HTTP/1.1" 200 -
+2026-04-26 23:37:27,932 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:27] "POST /api/budgets HTTP/1.1" 200 -
+2026-04-26 23:37:27,955 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:27] "OPTIONS /api/budgets?month=2026-01 HTTP/1.1" 200 -
+2026-04-26 23:37:28,247 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:28] "OPTIONS /api/predictions/latest?month=2026-01 HTTP/1.1" 200 -
+2026-04-26 23:37:28,249 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:28] "[33mOPTIONS /api/predictions/metrics/latest?month=2026-01&limit=8 HTTP/1.1[0m" 404 -
+2026-04-26 23:37:28,271 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:28] "GET /api/predictions/latest?month=2026-01 HTTP/1.1" 200 -
+2026-04-26 23:37:28,449 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:28] "GET /api/budgets?month=2026-01 HTTP/1.1" 200 -
+2026-04-26 23:37:28,608 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:28] "[33mOPTIONS /api/predictions/metrics/latest?month=2026-01&limit=8 HTTP/1.1[0m" 404 -
+2026-04-26 23:37:29,635 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:29] "[33mOPTIONS /api/predictions/metrics/latest?month=2026-01&limit=8 HTTP/1.1[0m" 404 -
+2026-04-26 23:37:30,704 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:30] "POST /api/budgets HTTP/1.1" 200 -
+2026-04-26 23:37:31,054 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:31] "POST /api/budgets HTTP/1.1" 200 -
+2026-04-26 23:37:31,362 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:31] "POST /api/budgets HTTP/1.1" 200 -
+2026-04-26 23:37:31,378 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:31] "GET /api/budgets?month=2026-01 HTTP/1.1" 200 -
+2026-04-26 23:37:31,679 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:31] "[33mOPTIONS /api/predictions/metrics/latest?month=2026-01&limit=8 HTTP/1.1[0m" 404 -
+2026-04-26 23:37:31,685 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:31] "GET /api/predictions/latest?month=2026-01 HTTP/1.1" 200 -
+2026-04-26 23:37:32,341 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:32] "[33mOPTIONS /api/predictions/metrics/latest?month=2026-01&limit=8 HTTP/1.1[0m" 404 -
+2026-04-26 23:37:33,048 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:33] "[33mOPTIONS /api/predictions/metrics/latest?month=2026-01&limit=8 HTTP/1.1[0m" 404 -
+2026-04-26 23:37:38,024 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:38] "OPTIONS /api/budgets HTTP/1.1" 200 -
+2026-04-26 23:37:38,320 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:38] "POST /api/budgets HTTP/1.1" 200 -
+2026-04-26 23:37:38,387 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:38] "POST /api/budgets HTTP/1.1" 200 -
+2026-04-26 23:37:38,745 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:38] "POST /api/budgets HTTP/1.1" 200 -
+2026-04-26 23:37:38,902 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:38] "POST /api/budgets HTTP/1.1" 200 -
+2026-04-26 23:37:39,261 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:39] "POST /api/budgets HTTP/1.1" 200 -
+2026-04-26 23:37:39,557 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:39] "POST /api/budgets HTTP/1.1" 200 -
+2026-04-26 23:37:39,586 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:39] "OPTIONS /api/budgets?month=2026-01 HTTP/1.1" 200 -
+2026-04-26 23:37:39,889 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:39] "OPTIONS /api/predictions/latest?month=2026-01 HTTP/1.1" 200 -
+2026-04-26 23:37:39,893 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:39] "[33mOPTIONS /api/predictions/metrics/latest?month=2026-01&limit=8 HTTP/1.1[0m" 404 -
+2026-04-26 23:37:39,904 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:39] "GET /api/budgets?month=2026-01 HTTP/1.1" 200 -
+2026-04-26 23:37:40,205 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:40] "GET /api/predictions/latest?month=2026-01 HTTP/1.1" 200 -
+2026-04-26 23:37:40,567 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:40] "[33mOPTIONS /api/predictions/metrics/latest?month=2026-01&limit=8 HTTP/1.1[0m" 404 -
+2026-04-26 23:37:41,273 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:41] "[33mOPTIONS /api/predictions/metrics/latest?month=2026-01&limit=8 HTTP/1.1[0m" 404 -
+2026-04-26 23:37:52,286 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:52] "OPTIONS /api/predictions/next-3 HTTP/1.1" 200 -
+2026-04-26 23:37:52,560 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:52] "GET /api/predictions/next-3 HTTP/1.1" 200 -
+2026-04-26 23:37:52,597 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:52] "OPTIONS /api/expenses HTTP/1.1" 200 -
+2026-04-26 23:37:52,898 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:52] "GET /api/expenses HTTP/1.1" 200 -
+2026-04-26 23:37:52,914 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:52] "OPTIONS /api/ml/metrics/history?limit=24 HTTP/1.1" 200 -
+2026-04-26 23:37:53,303 - __main__ - ERROR - Failed to fetch ML metrics history: 1054 (42S22): Unknown column 'cv_mape' in 'field list'
+2026-04-26 23:37:53,304 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:53] "[35m[1mGET /api/ml/metrics/history?limit=24 HTTP/1.1[0m" 500 -
+2026-04-26 23:37:53,669 - __main__ - ERROR - Failed to fetch ML metrics history: 1054 (42S22): Unknown column 'cv_mape' in 'field list'
+2026-04-26 23:37:53,670 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:53] "[35m[1mGET /api/ml/metrics/history?limit=24 HTTP/1.1[0m" 500 -
+2026-04-26 23:37:54,698 - __main__ - ERROR - Failed to fetch ML metrics history: 1054 (42S22): Unknown column 'cv_mape' in 'field list'
+2026-04-26 23:37:54,699 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:54] "[35m[1mGET /api/ml/metrics/history?limit=24 HTTP/1.1[0m" 500 -
+2026-04-26 23:37:58,461 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:58] "OPTIONS /api/ml/metrics/history?limit=24 HTTP/1.1" 200 -
+2026-04-26 23:37:58,787 - __main__ - ERROR - Failed to fetch ML metrics history: 1054 (42S22): Unknown column 'cv_mape' in 'field list'
+2026-04-26 23:37:58,787 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:58] "[35m[1mGET /api/ml/metrics/history?limit=24 HTTP/1.1[0m" 500 -
+2026-04-26 23:37:59,154 - __main__ - ERROR - Failed to fetch ML metrics history: 1054 (42S22): Unknown column 'cv_mape' in 'field list'
+2026-04-26 23:37:59,154 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:37:59] "[35m[1mGET /api/ml/metrics/history?limit=24 HTTP/1.1[0m" 500 -
+2026-04-26 23:38:00,178 - __main__ - ERROR - Failed to fetch ML metrics history: 1054 (42S22): Unknown column 'cv_mape' in 'field list'
+2026-04-26 23:38:00,179 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:38:00] "[35m[1mGET /api/ml/metrics/history?limit=24 HTTP/1.1[0m" 500 -
+2026-04-26 23:38:02,710 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:38:02] "OPTIONS /api/analytics/dashboard HTTP/1.1" 200 -
+2026-04-26 23:38:03,030 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:38:03] "GET /api/analytics/dashboard HTTP/1.1" 200 -
+2026-04-26 23:38:03,280 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:38:03] "OPTIONS /api/analytics/monthly HTTP/1.1" 200 -
+2026-04-26 23:38:03,566 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:38:03] "GET /api/analytics/monthly HTTP/1.1" 200 -
+2026-04-26 23:38:17,290 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:38:17] "OPTIONS /api/expenses/summary HTTP/1.1" 200 -
+2026-04-26 23:38:17,596 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:38:17] "OPTIONS /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-04-26 23:38:17,597 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:38:17] "OPTIONS /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-04-26 23:38:17,598 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:38:17] "OPTIONS /api/activity HTTP/1.1" 200 -
+2026-04-26 23:38:17,600 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:38:17] "OPTIONS /api/budgets?month=2026-01 HTTP/1.1" 200 -
+2026-04-26 23:38:17,605 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:38:17] "[33mOPTIONS /api/predictions/metrics/latest?month=2026-01&limit=8 HTTP/1.1[0m" 404 -
+2026-04-26 23:38:17,618 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:38:17] "GET /api/expenses/summary HTTP/1.1" 200 -
+2026-04-26 23:38:17,922 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:38:17] "GET /api/analytics/trend-percent HTTP/1.1" 200 -
+2026-04-26 23:38:17,924 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:38:17] "GET /api/budgets?month=2026-01 HTTP/1.1" 200 -
+2026-04-26 23:38:17,926 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:38:17] "GET /api/activity HTTP/1.1" 200 -
+2026-04-26 23:38:17,936 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:38:17] "GET /api/expenses?limit=5000 HTTP/1.1" 200 -
+2026-04-26 23:38:18,297 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:38:18] "[33mOPTIONS /api/predictions/metrics/latest?month=2026-01&limit=8 HTTP/1.1[0m" 404 -
+2026-04-26 23:38:19,008 - werkzeug - INFO - 127.0.0.1 - - [26/Apr/2026 23:38:19] "[33mOPTIONS /api/predictions/metrics/latest?month=2026-01&limit=8 HTTP/1.1[0m" 404 -
