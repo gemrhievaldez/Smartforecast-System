@@ -1,5 +1,3 @@
-cursor = db.cursor()
-cursor.execute("DROP TABLE IF EXISTS users")
 import mysql.connector
 import os
 from dotenv import load_dotenv
@@ -19,6 +17,8 @@ db = mysql.connector.connect(
 )
 
 cursor = db.cursor()
+
+cursor = db.cursor()
 cursor.execute(f"CREATE DATABASE IF NOT EXISTS {DB_NAME}")
 cursor.execute(f"USE {DB_NAME}")
 cursor.execute("DROP TABLE IF EXISTS users")
@@ -34,10 +34,13 @@ tables = [
     CREATE TABLE IF NOT EXISTS users (
         id INT AUTO_INCREMENT PRIMARY KEY,
         username VARCHAR(255) UNIQUE NOT NULL,
+        email VARCHAR(255) UNIQUE NOT NULL,
         password_hash VARCHAR(255) NOT NULL,
         full_name VARCHAR(255) NOT NULL,
         role VARCHAR(50) DEFAULT 'Business Owner',
-        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+        is_active TINYINT(1) DEFAULT 1,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+        updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
     )
     """,
     """
@@ -73,6 +76,21 @@ tables = [
         confidence_score DECIMAL(5,2) DEFAULT 0.85,
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
         generated_by VARCHAR(255) DEFAULT 'system'
+    )
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS model_training_metrics (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        model_name VARCHAR(255) NOT NULL,
+        category VARCHAR(100) NOT NULL,
+        target_month VARCHAR(20) NOT NULL,
+        r2_score DECIMAL(12,6) NULL,
+        rmse DECIMAL(14,6) NULL,
+        mae DECIMAL(14,6) NULL,
+        mape DECIMAL(14,6) NULL,
+        sample_size INT DEFAULT 0,
+        generated_by VARCHAR(255) DEFAULT 'system',
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
     )
     """
 ]

@@ -85,6 +85,7 @@ function insertSidebar(activePage) {
 document.addEventListener('DOMContentLoaded', function() {
     const body = document.body;
     const activePage = body.dataset.sidebarActive;
+    const SIDEBAR_STATE_KEY = 'sf_sidebar_collapsed_v1';
     if (activePage) {
         insertSidebar(activePage);
         // Add toggle functionality after insertion
@@ -92,9 +93,20 @@ document.addEventListener('DOMContentLoaded', function() {
             const sidebar = document.querySelector(".sidebar");
             const sidebarToggleBtn = document.querySelector(".sidebar-toggle");
             if (sidebar && sidebarToggleBtn) {
+                const stored = localStorage.getItem(SIDEBAR_STATE_KEY);
+                const prefersCollapsed = stored === null ? window.innerWidth < 1024 : stored === 'true';
+                if (prefersCollapsed) {
+                    sidebar.classList.add('collapsed');
+                    document.body.classList.add('sidebar-collapsed');
+                } else {
+                    sidebar.classList.remove('collapsed');
+                    document.body.classList.remove('sidebar-collapsed');
+                }
+
                 sidebarToggleBtn.addEventListener("click", () => {
                     sidebar.classList.toggle("collapsed");
                     document.body.classList.toggle("sidebar-collapsed");
+                    localStorage.setItem(SIDEBAR_STATE_KEY, sidebar.classList.contains('collapsed') ? 'true' : 'false');
                 });
             }
         }, 0);

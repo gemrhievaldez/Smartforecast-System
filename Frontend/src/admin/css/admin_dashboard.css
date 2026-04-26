@@ -1201,3 +1201,31 @@ body.sidebar-collapsed .main-content {
   }
   .charts-and-insights-container{gap:8px;}
 }
+
+.chart-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+
+.chart-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-hr);
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+
+.chart-filter select {
+  appearance: none;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 13px;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}

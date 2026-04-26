@@ -1,0 +1,32 @@
+
+/* Forecast Months Navbar */
+.forecast-months-bar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.month-badge {
+  padding: 8px 14px;
+  background: #e8eef8;
+  color: #5a5f7e;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.month-badge:hover {
+  background: #d8def0;
+  transform: translateY(-1px);
+}
+
+.month-badge.active {
+  background: linear-gradient(135deg, #f97816, #ea580c);
+  color: white;
+  box-shadow: 0 2px 8px rgba(249, 120, 22, 0.3);
+}

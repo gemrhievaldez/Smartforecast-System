@@ -15,8 +15,8 @@
             <a href="business-owner-login.html" class="button business">Business Owner</a>
             <form onsubmit="login(); return false;">
                 <div class="form-group">
-                    <label for="username">Username:</label>
-                    <input type="text" id="username" name="username" placeholder="Enter your username" required class="with-icon">
+                    <label for="username">Username or Email:</label>
+                    <input type="text" id="username" name="username" placeholder="Enter your username or email" required class="with-icon">
                     <i class="iconsax" type="bold" icon="user-round"></i>
                 </div>
                 <div class="form-group">
@@ -25,6 +25,7 @@
                     <i class="iconsax" type="bold" icon="eye-slash"></i>
                 </div>
                 <a href="Forgot_password.html" class="forgot-password">Forgot password?</a>
+                <a href="Register.html?role=businessowner" class="create-account">Create a new account</a>
                 <button type="submit" class="button login">Log In</button>
             </form>
         </div>
@@ -37,37 +38,155 @@
             return `${protocol}//${host}:8001/api`;
         }
 
+        /**
+         * HARDENED LOGIN FUNCTION - with comprehensive validation and error handling
+         */
         async function login() {
-            const username = document.getElementById('username').value;
-            const password = document.getElementById('password').value;
+            const username = (document.getElementById('username')?.value || '').trim();
+            const password = document.getElementById('password')?.value || '';
             const loginBtn = document.querySelector('button[type="submit"]');
+            const usernameInput = document.getElementById('username');
+            const passwordInput = document.getElementById('password');
+
+            // VALIDATION STEP 1: Input presence
             if (!username || !password) {
-                alert('Please enter username and password.');
+                alert('❌ Please enter both username and password.');
+                if (!username) usernameInput?.focus();
+                else passwordInput?.focus();
                 return;
             }
+
+            // VALIDATION STEP 2: Input length
+            if (username.length > 255 || password.length > 512) {
+                alert('❌ Input exceeds maximum length. Please try again.');
+                return;
+            }
+
+            // VALIDATION STEP 3: Basic format check
+            if (username.length < 3) {
+                alert('❌ Username must be at least 3 characters long.');
+                return;
+            }
+
             try {
+                // STEP 4: Disable button to prevent double-submit
                 if (loginBtn) loginBtn.disabled = true;
+                loginBtn.textContent = '⏳ Logging in...';
+
+                // STEP 5: Make API request with timeout
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 15000); // 15 second timeout
+
                 const response = await fetch(`${resolveApiBase()}/auth/login`, {
                     method: 'POST',
                     headers: {
-                        'Content-Type': 'application/json'
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
                     },
-                    body: JSON.stringify({ username: username, password: password })
+                    body: JSON.stringify({
+                        username: username,
+                        password: password
+                    }),
+                    signal: controller.signal
                 });
-                const data = await response.json();
-                if (response.ok) {
-                    localStorage.setItem('token', (data.access_token || data.token || ''));
-                    if (data.refresh_token) localStorage.setItem('refresh_token', data.refresh_token);
-                    localStorage.setItem('user', JSON.stringify(data.user));
-                    window.location.href = 'Inventory_expense_analytics.html';
-                } else {
-                    alert(data.error || 'Login failed');
+
+                clearTimeout(timeoutId);
+
+                // STEP 6: Parse response
+                let data;
+                try {
+                    data = await response.json();
+                } catch (e) {
+                    console.error('Failed to parse server response:', e);
+                    alert('❌ Server returned invalid response. Contact support.');
+                    return;
                 }
+
+                // STEP 7: Check HTTP status
+                if (!response.ok) {
+                    const errorMsg = data?.error || `Login failed (HTTP ${response.status})`;
+                    console.warn(`Login failed: ${errorMsg}`);
+                    alert(`❌ ${errorMsg}`);
+                    return;
+                }
+
+                // STEP 8: Validate response structure
+                if (!data.access_token || !data.user) {
+                    console.error('Invalid response structure:', data);
+                    alert('❌ Server response is incomplete. Please try again.');
+                    return;
+                }
+
+                // STEP 9: Validate user object
+                const user = data.user || {};
+                if (!user.username || !user.role) {
+                    console.error('User object missing required fields:', user);
+                    alert('❌ User data incomplete. Contact support.');
+                    return;
+                }
+
+                // STEP 10: Check role match (businessowner only)
+                const role = String(user.role || '').replace(/\s+/g, '').toLowerCase();
+                if (role !== 'businessowner') {
+                    console.warn(`Role mismatch: user is '${role}', expected 'businessowner'`);
+                    
+                    // Clear any existing session
+                    localStorage.removeItem('token');
+                    localStorage.removeItem('access_token');
+                    localStorage.removeItem('refresh_token');
+                    localStorage.removeItem('user');
+                    
+                    alert(`❌ This account is a ${role.toUpperCase()} account.\nPlease use the correct login page.`);
+                    return;
+                }
+
+                // STEP 11: Store tokens securely
+                const authToken = String(data.access_token || '');
+                if (!authToken) {
+                    console.error('No access token in response');
+                    alert('❌ Authentication token missing. Please try again.');
+                    return;
+                }
+
+                localStorage.setItem('token', authToken);
+                localStorage.setItem('access_token', authToken);
+                if (data.refresh_token) {
+                    localStorage.setItem('refresh_token', data.refresh_token);
+                }
+
+                // STEP 12: Store user info
+                try {
+                    localStorage.setItem('user', JSON.stringify(user));
+                } catch (e) {
+                    console.warn('Failed to store user info:', e);
+                    // Continue anyway - user is logged in
+                }
+
+                // STEP 13: Successful login
+                console.log('✓ Login successful for user:', user.username);
+                alert('✓ Login successful! Redirecting...');
+                
+                // STEP 14: Redirect to dashboard
+                window.location.href = 'Inventory_expense_analytics.html';
+
             } catch (error) {
-                console.error('Login error:', error);
-                alert('An error occurred during login');
+                // Error handling
+                if (error.name === 'AbortError') {
+                    console.error('Login request timed out');
+                    alert('❌ Request timed out. Please check your connection and try again.');
+                } else if (error instanceof TypeError) {
+                    console.error('Network error:', error.message);
+                    alert('❌ Cannot reach the backend server.\nMake sure SmartForecast backend is running on port 8001.');
+                } else {
+                    console.error('Unexpected login error:', error);
+                    alert(`❌ An unexpected error occurred: ${error.message}`);
+                }
             } finally {
-                if (loginBtn) loginBtn.disabled = false;
+                // STEP 15: Re-enable button
+                if (loginBtn) {
+                    loginBtn.disabled = false;
+                    loginBtn.textContent = 'Log In';
+                }
             }
         }
     </script>

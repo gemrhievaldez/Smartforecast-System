@@ -1,4 +1,13 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const API_BASE = (function resolveApiBase() {
+        const configured = window.SMARTFORECAST_API_BASE || localStorage.getItem('SMARTFORECAST_API_BASE');
+        if (configured) return String(configured).replace(/\/+$/, '') + '/api';
+        const rawProtocol = window.location.protocol || 'http:';
+        const protocol = (rawProtocol === 'http:' || rawProtocol === 'https:') ? rawProtocol : 'http:';
+        const host = window.location.hostname || 'localhost';
+        return `${protocol}//${host}:8001/api`;
+    })();
+
     const token = localStorage.getItem('token') || localStorage.getItem('access_token');
     const user = JSON.parse(localStorage.getItem('user') || '{}');
     if (token && !localStorage.getItem('token')) {
@@ -128,11 +137,18 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const fetchImportHistory = () => {
-        fetch('/api/admin/import-history', {
+        fetch(`${API_BASE}/admin/import-history`, {
             headers: { 'Authorization': `Bearer ${token}` }
         })
-        .then(response => response.json())
+        .then(response => {
+            if (response.status === 401) {
+                window.location.href = 'admin-login.html';
+                return null;
+            }
+            return response.json();
+        })
         .then(data => {
+            if (!data) return;
             if (data.error) {
                 console.error('Error fetching import history:', data.error);
                 return;

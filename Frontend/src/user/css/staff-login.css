@@ -108,6 +108,19 @@ body {
 .forgot-password:hover {
     text-decoration: underline;
 }
+
+.create-account {
+    display: block;
+    text-align: right;
+    font-size: 13px;
+    color: #2b0a28;
+    text-decoration: none;
+    margin-bottom: 12px;
+}
+
+.create-account:hover {
+    text-decoration: underline;
+}
 .form-group {
     position: relative; /* enable absolute-positioned icon inside */
 }

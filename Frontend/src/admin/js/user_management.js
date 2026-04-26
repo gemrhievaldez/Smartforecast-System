@@ -1,4 +1,13 @@
 document.addEventListener('DOMContentLoaded', function () {
+    const API_BASE = (function resolveApiBase() {
+        const configured = window.SMARTFORECAST_API_BASE || localStorage.getItem('SMARTFORECAST_API_BASE');
+        if (configured) return String(configured).replace(/\/+$/, '') + '/api';
+        const rawProtocol = window.location.protocol || 'http:';
+        const protocol = (rawProtocol === 'http:' || rawProtocol === 'https:') ? rawProtocol : 'http:';
+        const host = window.location.hostname || 'localhost';
+        return `${protocol}//${host}:8001/api`;
+    })();
+
     const token = localStorage.getItem('token') || localStorage.getItem('access_token');
     const userContext = JSON.parse(localStorage.getItem('user') || '{}');
     if (token && !localStorage.getItem('token')) {
@@ -24,11 +33,18 @@ document.addEventListener('DOMContentLoaded', function () {
     let users = [];
 
     const fetchUsers = () => {
-        fetch('/api/admin/users', {
+        fetch(`${API_BASE}/admin/users`, {
             headers: { 'Authorization': `Bearer ${token}` }
         })
-        .then(response => response.json())
+        .then(response => {
+            if (response.status === 401) {
+                window.location.href = 'admin-login.html';
+                return null;
+            }
+            return response.json();
+        })
         .then(data => {
+            if (!data) return;
             if (data.error) {
                 console.error('Error fetching users:', data.error);
                 return;
@@ -119,7 +135,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const formData = new FormData(e.target);
             const data = Object.fromEntries(formData.entries());
             
-            const url = user ? `/api/admin/users/${user.id}` : '/api/admin/users';
+            const url = user ? `${API_BASE}/admin/users/${user.id}` : `${API_BASE}/admin/users`;
             const method = user ? 'PUT' : 'POST';
 
             fetch(url, {
@@ -153,7 +169,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (e.target.closest('.delete-btn')) {
             const userId = e.target.closest('.delete-btn').dataset.id;
             if (confirm('Are you sure you want to delete this user?')) {
-                fetch(`/api/admin/users/${userId}`, {
+                fetch(`${API_BASE}/admin/users/${userId}`, {
                     method: 'DELETE',
                     headers: { 'Authorization': `Bearer ${token}` }
                 })

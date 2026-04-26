@@ -2,9 +2,24 @@ let expenseChart = null;
 let allExpenses = [];
 let filteredExpenses = [];
 let monthMap = {};
+const PAGE_SIZE = 10;
+let currentPage = 1;
+let activeExpenseLoadToken = 0;
+let activeChartLoadToken = 0;
 
 function formatMoney(value) {
-    return `Php ${(parseFloat(value) || 0).toLocaleString('en-PH', { minimumFractionDigits: 2 })}`;
+    return `\u20B1 ${(parseFloat(value) || 0).toLocaleString('en-PH', { minimumFractionDigits: 2 })}`;
+}
+
+function setExpenseTrackingBusy(isBusy) {
+    const main = document.querySelector('.expense-tracking-main');
+    if (!main) return;
+    main.classList.toggle('is-loading', !!isBusy);
+    if (isBusy) {
+        main.setAttribute('aria-busy', 'true');
+    } else {
+        main.removeAttribute('aria-busy');
+    }
 }
 
 function setTableRows(rows) {
@@ -25,13 +40,17 @@ function setTableRows(rows) {
     `).join('');
 }
 
-function updateMeta(rows) {
+function updateMeta(startIndex, endIndex, total) {
     const meta = document.querySelector('.preview-meta');
     if (!meta) return;
     const now = new Date();
     const dateText = now.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
     const timeText = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
-    meta.innerHTML = `Showing <strong>${rows.length}</strong> rows<br>Updated: ${dateText} - ${timeText}`;
+    if (!total) {
+        meta.innerHTML = `Showing <strong>0</strong> of <strong>0</strong> rows<br>Updated: ${dateText} - ${timeText}`;
+        return;
+    }
+    meta.innerHTML = `Showing <strong>${startIndex + 1}</strong> - <strong>${endIndex}</strong> of <strong>${total}</strong> rows<br>Updated: ${dateText} - ${timeText}`;
 }
 
 function updateImportMeta(rows) {
@@ -51,7 +70,8 @@ function updateImportMeta(rows) {
     importMeta.textContent = `Last import - ${dateText} - ${latest.by}`;
 }
 
-function drawChart(rows) {
+async function drawChart(rows) {
+    const chartToken = ++activeChartLoadToken;
     const canvas = document.getElementById('pieChart');
     if (!canvas || !window.Chart) return;
     if (expenseChart) expenseChart.destroy();
@@ -87,6 +107,30 @@ function drawChart(rows) {
             }
         }
     });
+
+    // Load metrics for category badges
+    try {
+        const metrics = await DataService.getMLMetrics();
+        if (chartToken !== activeChartLoadToken) return;
+        updateCategoryMetricsBadges(metrics.metrics || []);
+    } catch (e) {
+        console.warn('Metrics load failed:', e);
+    }
+}
+
+function updateCategoryMetricsBadges(metrics) {
+    const badges = document.querySelectorAll('.category-metrics-badge');
+    badges.forEach(badge => {
+        const cat = badge.dataset.category;
+        const metric = metrics.find(m => m.category === cat);
+        if (metric) {
+            const mape = metric.mape || 25;
+            const acc = Math.max(0, 100 - mape);
+            badge.textContent = `${acc.toFixed(0)}%`;
+            badge.className = `category-metrics-badge ${acc > 80 ? 'good' : acc > 60 ? 'ok' : 'poor'}`;
+            badge.title = `MAPE: ${mape.toFixed(1)}% (n=${metric.sample_size})`;
+        }
+    });
 }
 
 function getCurrentFilters() {
@@ -106,8 +150,8 @@ function applyFilters() {
         return inRange && inCategory;
     });
     filteredExpenses = rows;
-    setTableRows(rows);
-    updateMeta(rows);
+    currentPage = 1;
+    renderPage();
     drawChart(rows);
 }
 
@@ -157,6 +201,32 @@ function syncCategoryFilterOptions() {
     }
 }
 
+function updatePaginationControls(totalPages, total) {
+    const summary = document.getElementById('pagination-summary');
+    const prevBtn = document.getElementById('pagination-prev');
+    const nextBtn = document.getElementById('pagination-next');
+
+    if (summary) {
+        summary.textContent = total ? `Page ${currentPage} of ${totalPages}` : 'Page 0 of 0';
+    }
+    if (prevBtn) prevBtn.disabled = currentPage <= 1;
+    if (nextBtn) nextBtn.disabled = currentPage >= totalPages;
+}
+
+function renderPage() {
+    const total = filteredExpenses.length;
+    const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    currentPage = Math.min(currentPage, totalPages);
+
+    const startIndex = total ? (currentPage - 1) * PAGE_SIZE : 0;
+    const endIndex = total ? Math.min(startIndex + PAGE_SIZE, total) : 0;
+    const pageRows = total ? filteredExpenses.slice(startIndex, endIndex) : [];
+
+    setTableRows(pageRows);
+    updateMeta(startIndex, endIndex, total);
+    updatePaginationControls(totalPages, total);
+}
+
 async function setupNavbarMonthDropdown() {
     const sel = document.getElementById('dashboard-date-range');
     if (!sel) return;
@@ -190,8 +260,11 @@ async function setupNavbarMonthDropdown() {
 }
 
 async function loadExpenses() {
+    const loadToken = ++activeExpenseLoadToken;
+    setExpenseTrackingBusy(true);
     try {
         const data = await DataService.getExpenses();
+        if (loadToken !== activeExpenseLoadToken) return;
         allExpenses = data.expenses || [];
         updateImportMeta(allExpenses);
         syncCategoryFilterOptions();
@@ -211,11 +284,19 @@ async function loadExpenses() {
 
         applyFilters();
     } catch (err) {
+        if (loadToken !== activeExpenseLoadToken) return;
         console.error('Load expenses error:', err);
         NotificationService.error(err.message || 'Failed to load expenses.');
         allExpenses = [];
+        filteredExpenses = [];
         setTableRows([]);
+        updateMeta(0, 0, 0);
+        updatePaginationControls(1, 0);
         drawChart([]);
+    } finally {
+        if (loadToken === activeExpenseLoadToken) {
+            setExpenseTrackingBusy(false);
+        }
     }
 }
 
@@ -282,14 +363,45 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (rerun) {
         rerun.addEventListener('click', async () => {
             try {
+                rerun.disabled = true;
+                rerun.setAttribute('aria-busy', 'true');
+                rerun.style.opacity = '0.72';
                 await DataService.generatePredictions();
+                await setupNavbarMonthDropdown();
+                await loadExpenses();
                 NotificationService.success('Predictions refreshed for next 3 months.');
                 DataService.pushNavbarNotifications([{ level: 'info', message: 'Predictions were regenerated using latest imported expenses.' }]);
             } catch (err) {
                 NotificationService.error(err.message || 'Failed to re-run predictions.');
+            } finally {
+                rerun.disabled = false;
+                rerun.removeAttribute('aria-busy');
+                rerun.style.opacity = '';
+            }
+        });
+    }
+
+    const prevBtn = document.getElementById('pagination-prev');
+    const nextBtn = document.getElementById('pagination-next');
+    if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+            if (currentPage > 1) {
+                currentPage -= 1;
+                renderPage();
+            }
+        });
+    }
+    if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+            const totalPages = Math.max(1, Math.ceil(filteredExpenses.length / PAGE_SIZE));
+            if (currentPage < totalPages) {
+                currentPage += 1;
+                renderPage();
             }
         });
     }
 
     await loadExpenses();
 });
+
+

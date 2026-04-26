@@ -35,18 +35,27 @@ async function loadAllDataAndRenderCharts(token) {
     };
     
     try {
-        // Load all needed data in parallel
-        const [expensesRes, summaryRes, predictionsRes, analyticsRes] = await Promise.all([
-            fetch('http://localhost:8001/api/expenses', { headers }),
-            fetch('http://localhost:8001/api/expenses/summary', { headers }),
-            fetch('http://localhost:8001/api/predictions/latest', { headers }).catch(() => ({ json: () => ({}) })),
-            fetch('http://localhost:8001/api/analytics/dashboard', { headers }).catch(() => ({ json: () => ({}) }))
-        ]);
-        
-        const expensesData = await expensesRes.json();
-        const summaryData = await summaryRes.json();
-        const predictionsData = await predictionsRes.json();
-        const analyticsData = await analyticsRes.json();
+        // Load all needed data in parallel. Prefer DataService when available to respect baseURL and auth.
+        let expensesData, summaryData, predictionsData, analyticsData;
+        if (window.DataService && typeof DataService.fetchWithAuth === 'function') {
+            [expensesData, summaryData, predictionsData, analyticsData] = await Promise.all([
+                DataService.fetchWithAuth('/expenses'),
+                DataService.fetchWithAuth('/expenses/summary'),
+                DataService.fetchWithAuth('/predictions/latest').catch(() => ({})),
+                DataService.fetchWithAuth('/analytics/dashboard').catch(() => ({}))
+            ]);
+        } else {
+            const [expensesRes, summaryRes, predictionsRes, analyticsRes] = await Promise.all([
+                fetch('http://localhost:8001/api/expenses', { headers }),
+                fetch('http://localhost:8001/api/expenses/summary', { headers }),
+                fetch('http://localhost:8001/api/predictions/latest', { headers }).catch(() => ({ json: () => ({}) })),
+                fetch('http://localhost:8001/api/analytics/dashboard', { headers }).catch(() => ({ json: () => ({}) }))
+            ]);
+            expensesData = await expensesRes.json();
+            summaryData = await summaryRes.json();
+            predictionsData = await predictionsRes.json();
+            analyticsData = await analyticsRes.json();
+        }
         
         const expenses = expensesData.expenses || [];
         const summary = summaryData.summary || [];
@@ -79,11 +88,11 @@ function updateSmartInsights(summary, predictions, analyticsData) {
 
     const insights = [];
     if (variance > totalActual * 0.1 && totalActual > 0) {
-        insights.push({ type: 'high', text: `Total predicted expenses (₱${totalPredicted.toLocaleString('en-PH')}) may exceed current spending by ₱${Math.abs(variance).toLocaleString('en-PH')} this month.` });
+        insights.push({ type: 'high', text: `Total predicted expenses (\u20B1${totalPredicted.toLocaleString('en-PH')}) may exceed current spending by \u20B1${Math.abs(variance).toLocaleString('en-PH')} this month.` });
     }
     if (topCat && totalActual > 0) {
         const pct = Math.round(100 * parseFloat(topCat.total) / totalActual);
-        insights.push({ type: 'medium', text: `${topCat.category} is the top spending category at ₱${parseFloat(topCat.total).toLocaleString('en-PH')} (${pct}% of total). Maintain regular stock and review promotions.` });
+        insights.push({ type: 'medium', text: `${topCat.category} is the top spending category at \u20B1${parseFloat(topCat.total).toLocaleString('en-PH')} (${pct}% of total). Maintain regular stock and review promotions.` });
     }
     const lowCats = summary.filter(s => parseFloat(s.total) < totalActual / summary.length * 0.5).slice(0, 2);
     if (lowCats.length) {
@@ -98,9 +107,9 @@ function updateSmartInsights(summary, predictions, analyticsData) {
     });
 
     const suggestedEl = document.getElementById('suggested-budget-amt');
-    if (suggestedEl && totalActual > 0) suggestedEl.textContent = 'Php ' + (totalActual * 0.9).toLocaleString('en-PH', {minimumFractionDigits: 2});
+    if (suggestedEl && totalActual > 0) suggestedEl.textContent = '\u20B1 ' + (totalActual * 0.9).toLocaleString('en-PH', {minimumFractionDigits: 2});
     const currentEl = document.getElementById('current-budget-amt');
-    if (currentEl) currentEl.textContent = 'Php ' + totalPredicted.toLocaleString('en-PH', {minimumFractionDigits: 2});
+    if (currentEl) currentEl.textContent = '\u20B1 ' + totalPredicted.toLocaleString('en-PH', {minimumFractionDigits: 2});
 }
 
 function renderAllCharts(expenses, summary, predictions, analyticsData) {
@@ -168,7 +177,7 @@ function renderAreaChart(canvas, summary) {
             maintainAspectRatio: false,
             plugins: { legend: { display: false } },
             scales: {
-                y: { beginAtZero: true, ticks: { callback: v => '₱' + v.toLocaleString() } }
+                y: { beginAtZero: true, ticks: { callback: v => '\u20B1' + v.toLocaleString() } }
             }
         }
     });
@@ -197,7 +206,7 @@ function renderBarChart(canvas, summary) {
             maintainAspectRatio: false,
             plugins: { legend: { display: false } },
             scales: {
-                x: { beginAtZero: true, ticks: { callback: v => '₱' + v.toLocaleString() } }
+                x: { beginAtZero: true, ticks: { callback: v => '\u20B1' + v.toLocaleString() } }
             }
         }
     });
@@ -293,7 +302,7 @@ function renderForecastChart(canvas, summary, predictions) {
                 legend: { position: 'bottom' }
             },
             scales: {
-                y: { beginAtZero: true, ticks: { callback: v => '₱' + v.toLocaleString() } }
+                y: { beginAtZero: true, ticks: { callback: v => '\u20B1' + v.toLocaleString() } }
             }
         }
     });
@@ -321,7 +330,7 @@ function renderCategoryBarChart(canvas, summary) {
             maintainAspectRatio: false,
             plugins: { legend: { display: false } },
             scales: {
-                y: { beginAtZero: true, ticks: { callback: v => '₱' + v.toLocaleString() } }
+                y: { beginAtZero: true, ticks: { callback: v => '\u20B1' + v.toLocaleString() } }
             }
         }
     });
@@ -347,7 +356,7 @@ function updateDashboardCards(expenses, summary, predictions, analyticsData) {
         const boxEl = predictedCard.querySelector('.box-placeholder');
         const pEl = predictedCard.querySelector('p');
         if (titleEl) titleEl.innerHTML = 'Total Predicted Expenses <i class="iconsax" type="bold" icon="dollar-circle"></i>';
-        if (boxEl) boxEl.textContent = '₱ ' + totalPredicted.toLocaleString('en-PH', {minimumFractionDigits: 2});
+        if (boxEl) boxEl.textContent = '\u20B1 ' + totalPredicted.toLocaleString('en-PH', {minimumFractionDigits: 2});
         if (pEl) pEl.textContent = 'Sum of all expected costs this month';
     }
     
@@ -357,7 +366,7 @@ function updateDashboardCards(expenses, summary, predictions, analyticsData) {
         const boxEl = topCatCard.querySelector('.box-placeholder');
         const pEl = topCatCard.querySelector('p');
         if (titleEl) titleEl.innerHTML = 'Top Spending Category <i class="iconsax" type="bold" icon="pie-chart"></i>';
-        if (boxEl) boxEl.textContent = '₱ ' + (topCategory ? parseFloat(topCategory.total).toLocaleString('en-PH', {minimumFractionDigits: 2}) : '0');
+        if (boxEl) boxEl.textContent = '\u20B1 ' + (topCategory ? parseFloat(topCategory.total).toLocaleString('en-PH', {minimumFractionDigits: 2}) : '0');
         if (pEl) pEl.textContent = (topCategory ? topCategory.category : 'N/A') + ' - Highest Expense';
     }
     
@@ -367,7 +376,7 @@ function updateDashboardCards(expenses, summary, predictions, analyticsData) {
         const boxEl = costliestCard.querySelector('.box-placeholder');
         const pEl = costliestCard.querySelector('p');
         if (titleEl) titleEl.innerHTML = 'Most Costly Product <i class="iconsax" type="bold" icon="bag-2"></i>';
-        if (boxEl) boxEl.textContent = '₱ ' + (costliest ? parseFloat(costliest.total_cost).toLocaleString('en-PH', {minimumFractionDigits: 2}) : '0');
+        if (boxEl) boxEl.textContent = '\u20B1 ' + (costliest ? parseFloat(costliest.total_cost).toLocaleString('en-PH', {minimumFractionDigits: 2}) : '0');
         if (pEl) pEl.textContent = costliest ? costliest.product_name : 'N/A';
     }
     
@@ -384,7 +393,7 @@ function updateDashboardCards(expenses, summary, predictions, analyticsData) {
     // Also update any elements with specific IDs
     const totalExpensesEl = document.getElementById('totalExpenses');
     if (totalExpensesEl) {
-        totalExpensesEl.textContent = '₱ ' + totalExpenses.toLocaleString('en-PH', {minimumFractionDigits: 2});
+        totalExpensesEl.textContent = '\u20B1 ' + totalExpenses.toLocaleString('en-PH', {minimumFractionDigits: 2});
     }
     
     const expenseCountEl = document.getElementById('expenseCount');
@@ -405,3 +414,5 @@ window.refreshCharts = function() {
         loadAllDataAndRenderCharts(token);
     }
 };
+
+

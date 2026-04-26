@@ -47,6 +47,7 @@ if __name__ == '__main__':
     print("\nSmartForecast Frontend Server")
     print("=" * 40)
     print("Main Login:     http://localhost:8000/html/Login.html")
+    print("Register:       http://localhost:8000/html/Register.html")
     print("Admin Login:    http://localhost:8000/admin/html/admin-login.html")
     print("Business Owner: http://localhost:8000/html/business-owner-login.html")
     print("Staff Login:    http://localhost:8000/html/staff-login.html")

@@ -43,10 +43,10 @@
             <div class="logs-toolbar">
                 <div class="search-container">
                     <i class="iconsax" type="linear" stroke-width="1.5" icon="search-1"></i>
-                    <input type="text" placeholder="Search by user or IP address..." class="search-input">
+                    <input type="text" id="login-search" placeholder="Search by user or IP address..." class="search-input">
                 </div>
                 <div class="filter-dropdown-container">
-                    <select class="filter-dropdown">
+                    <select class="filter-dropdown" id="login-filter">
                         <option>All Status</option>
                         <option>Success</option>
                         <option>Failed</option>
@@ -67,80 +67,7 @@
                             <th>Location</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr>
-                            <td>john.doe@company.com</td>
-                            <td>192.168.1.100</td>
-                            <td>2025-01-15 10:30:45</td>
-                            <td>
-                                <span class="status-badge success">
-                                    <i class="iconsax" type="bold" icon="tick-circle"></i>
-                                    Success
-                                </span>
-                            </td>
-                            <td>Manila, Better Living</td>
-                        </tr>
-                        <tr>
-                            <td>jane.smith@company.com</td>
-                            <td>192.168.1.101</td>
-                            <td>2025-01-15 09:15:22</td>
-                            <td>
-                                <span class="status-badge success">
-                                    <i class="iconsax" type="bold" icon="tick-circle"></i>
-                                    Success
-                                </span>
-                            </td>
-                            <td>Manila, Taguig</td>
-                        </tr>
-                        <tr>
-                            <td>unknown@company.com</td>
-                            <td>45.123.45.67</td>
-                            <td>2025-01-15 08:45:12</td>
-                            <td>
-                                <span class="status-badge failed">
-                                    <i class="iconsax" type="bold" icon="x-circle"></i>
-                                    Failed
-                                </span>
-                            </td>
-                            <td>Manila, Paranaque</td>
-                        </tr>
-                        <tr>
-                            <td>mike.johnson@company.com</td>
-                            <td>192.168.1.102</td>
-                            <td>2025-01-15 08:30:18</td>
-                            <td>
-                                <span class="status-badge success">
-                                    <i class="iconsax" type="bold" icon="tick-circle"></i>
-                                    Success
-                                </span>
-                            </td>
-                            <td>Manila, Muntinlupa</td>
-                        </tr>
-                        <tr>
-                            <td>herbertpaez@company.com</td>
-                            <td>192.168.1.103</td>
-                            <td>2025-01-15 08:30:18</td>
-                            <td>
-                                <span class="status-badge success">
-                                    <i class="iconsax" type="bold" icon="tick-circle"></i>
-                                    Success
-                                </span>
-                            </td>
-                            <td>Manila, Paranaque</td>
-                        </tr>
-                        <tr>
-                            <td>gabeviterbo@company.com</td>
-                            <td>192.168.1.104</td>
-                            <td>2025-01-15 08:30:18</td>
-                            <td>
-                                <span class="status-badge success">
-                                    <i class="iconsax" type="bold" icon="tick-circle"></i>
-                                    Success
-                                </span>
-                            </td>
-                            <td>Manila, Paranaque</td>
-                        </tr>
-                    </tbody>
+                    <tbody id="login-activity-body"></tbody>
                 </table>
             </div>
         </div>
@@ -151,11 +78,11 @@
             <div class="logs-toolbar">
                 <div class="search-container">
                     <i class="iconsax" type="linear" stroke-width="1.5" icon="search-1"></i>
-                    <input type="text" placeholder="Search by actions or user..." class="search-input">
+                    <input type="text" id="changes-search" placeholder="Search by actions or user..." class="search-input">
                 </div>
                 <div class="filter-group">
                     <div class="filter-dropdown-container">
-                        <select class="filter-dropdown">
+                        <select class="filter-dropdown" id="changes-filter">
                             <option>All Status</option>
                             <option>Users actions</option>
                             <option>Settings</option>
@@ -168,67 +95,7 @@
             </div>
 
             <!-- Change Logs List -->
-            <div class="change-logs-list">
-                <div class="change-log-item">
-                    <i class="iconsax expand-icon" type="linear" icon="arrow-down-2"></i>
-                    <div class="change-log-content">
-                        <div class="change-log-header">
-                            <h4 class="change-log-title">User Created</h4>
-                        </div>
-                        <div class="change-log-meta">by admin@company.com | 2024-01-15 11:00:00</div>
-                        <div class="change-log-description">Created new user: sarah.wilson@company.com with role: staff</div>
-                        <button class="action-link-btn">Users Management</button>
-                    </div>
-                </div>
-
-                <div class="change-log-item">
-                    <i class="iconsax expand-icon" type="linear" icon="arrow-down-2"></i>
-                    <div class="change-log-content">
-                        <div class="change-log-header">
-                            <h4 class="change-log-title">Settings Modified</h4>
-                        </div>
-                        <div class="change-log-meta">by admin@company.com | 2024-01-15 10:45:00</div>
-                        <div class="change-log-description">Change max file upload size from 5MB to 10MB</div>
-                        <button class="action-link-btn">System Settings</button>
-                    </div>
-                </div>
-
-                <div class="change-log-item">
-                    <i class="iconsax expand-icon" type="linear" icon="arrow-down-2"></i>
-                    <div class="change-log-content">
-                        <div class="change-log-header">
-                            <h4 class="change-log-title">Backup Created</h4>
-                        </div>
-                        <div class="change-log-meta">by system | 2024-01-15 03:00:00</div>
-                        <div class="change-log-description">Schedule backup completed successfully (2.4GB)</div>
-                        <button class="action-link-btn">Backup System</button>
-                    </div>
-                </div>
-
-                <div class="change-log-item">
-                    <i class="iconsax expand-icon" type="linear" icon="arrow-down-2"></i>
-                    <div class="change-log-content">
-                        <div class="change-log-header">
-                            <h4 class="change-log-title">Import Processed</h4>
-                        </div>
-                        <div class="change-log-meta">by jane.smith@company.com | 2024-01-14 15:30:00</div>
-                        <div class="change-log-description">Imported expense_data_2025.xlsx with 10 records</div>
-                        <button class="action-link-btn">Import Management</button>
-                    </div>
-                </div>
-
-                <div class="change-log-item">
-                    <i class="iconsax expand-icon" type="linear" icon="arrow-down-2"></i>
-                    <div class="change-log-content">
-                        <div class="change-log-header">
-                            <h4 class="change-log-title">User Created</h4>
-                        </div>
-                        <div class="change-log-meta">by admin@company.com | 2024-01-15 11:00:00</div>
-                        <div class="change-log-description">Created new user: sarah.wilson@company.com with role: staff</div>
-                        <button class="action-link-btn">User Management</button>
-                    </div>
-                </div>
-            </div>
+            <div class="change-logs-list" id="changes-log-list"></div>
         </div>
     </div>
 
@@ -303,6 +170,7 @@
     </aside>
     <script src="../js/collapsing_sidebar.js"></script>
     <script src="../js/tabs.js"></script>
+    <script src="../js/logs_security.js"></script>
     <script>
     // Authentication check - Admin only
     const token = localStorage.getItem('token');

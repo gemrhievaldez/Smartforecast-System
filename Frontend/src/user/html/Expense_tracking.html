@@ -50,7 +50,7 @@
       </div>
     </nav>
   <!--main-->
-    <main>
+    <main class="main-content expense-tracking-main">
     <!-- Expense Tracking Upload, Preview, Charts Section -->
     <div class="container">
   <!-- Header: Import + Filters -->
@@ -167,51 +167,51 @@
             <td>Coca-Cola 500ml</td>
             <td>Beverages</td>
             <td>50</td>
-            <td>Php 900.00</td>
+            <td>&#8369; 900.00</td>
           </tr>
           <tr>
             <td>2025-04-09</td>
             <td>Lucky Me Noodles</td>
             <td>Snacks</td>
             <td>100</td>
-            <td>Php 1,200.00</td>
+            <td>&#8369; 1,200.00</td>
           </tr>
           <tr>
             <td>2025-04-08</td>
             <td>Magnolia Chicken Whole</td>
             <td>Frozen Goods</td>
             <td>10</td>
-            <td>Php 1,500.00</td>
+            <td>&#8369; 1,500.00</td>
           </tr>
           <tr>
             <td>2025-04-07</td>
             <td>Century Tuna 155g</td>
             <td>Canned Goods</td>
             <td>75</td>
-            <td>Php 2,400.00</td>
+            <td>&#8369; 2,400.00</td>
           </tr>
           <tr>
             <td>2025-04-06</td>
             <td>Piattos Cheese 85g</td>
             <td>Snacks</td>
             <td>60</td>
-            <td>Php 1,170.00</td>
+            <td>&#8369; 1,170.00</td>
           </tr>
           <tr>
             <td>2025-04-05</td>
             <td>Sprite 1L</td>
             <td>Beverages</td>
             <td>12</td>
-            <td>Php 2,304.00</td>
+            <td>&#8369; 2,304.00</td>
           </tr>
         </tbody>
       </table>
     </div>
     <div class="pagination">
-      <div>Page 1 of 2</div>
+      <div id="pagination-summary">Page 1 of 1</div>
       <div>
-        <button class="btn btn-outline">Previous</button>
-        <button class="btn btn-primary">Next</button>
+        <button class="btn btn-outline" id="pagination-prev">Previous</button>
+        <button class="btn btn-primary" id="pagination-next">Next</button>
       </div>
     </div>
   </div>
@@ -256,13 +256,13 @@
             <!-- Menu list-->
             <ul class="menu-list">
                 <li class="menu item">
-                    <a href="Inventory_expense_analytics.html" class="menu-link active">
+                    <a href="Inventory_expense_analytics.html" class="menu-link">
                         <i class="iconsax" type="bold" icon="element-4"></i>
                         <span class="menu-label">Dashboard</span>
                     </a>
                 </li>
                 <li class="menu item">
-                    <a href="Expense_tracking.html" class="menu-link">
+                    <a href="Expense_tracking.html" class="menu-link active">
                         <i class="iconsax" type="bold" icon="receipt-search"></i>
                         <span class="menu-label">Expense Tracking</span>
                     </a>
@@ -307,6 +307,8 @@
             </button>
         </div>
     </aside>
-    <script src="/js/sidebar.js"></script>
+    <script src="../js/sidebar.js"></script>
 </body>
 </html>
+
+

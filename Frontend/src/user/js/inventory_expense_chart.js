@@ -49,15 +49,15 @@ const DashboardUI = {
             if (id === 'card-predicted-expenses') {
                 const total = Object.values(this.predictions).reduce((a, b) => a + (b || 0), 0);
                 card.innerHTML = `<div class="title">Total Predicted Expenses <i class="iconsax" type="bold" icon="dollar-circle"></i></div>
-                    <div class="box-placeholder">Php ${total.toLocaleString('en-PH', {minimumFractionDigits: 2})}</div>
+                    <div class="box-placeholder">\u20B1 ${total.toLocaleString('en-PH', {minimumFractionDigits: 2})}</div>
                     <p>Sum of all expected costs this month</p>`;
             } else if (id === 'card-top-category') {
                 card.innerHTML = `<div class="title">Top Spending Category <i class="iconsax" type="bold" icon="pie-chart"></i></div>
-                    <div class="box-placeholder">Php ${topCatAmount.toLocaleString('en-PH', {minimumFractionDigits: 2})}</div>
+                    <div class="box-placeholder">\u20B1 ${topCatAmount.toLocaleString('en-PH', {minimumFractionDigits: 2})}</div>
                     <p>${topCat?.[0] || 'N/A'} - Highest Expense</p>`;
             } else if (id === 'card-most-costly-product') {
                 card.innerHTML = `<div class="title">Most Costly Product <i class="iconsax" type="bold" icon="bag-2"></i></div>
-                    <div class="box-placeholder">Php ${(costliest.total_cost || 0).toLocaleString('en-PH', {minimumFractionDigits: 2})}</div>
+                    <div class="box-placeholder">\u20B1 ${(costliest.total_cost || 0).toLocaleString('en-PH', {minimumFractionDigits: 2})}</div>
                     <p>${costliest.product_name || 'N/A'}</p>`;
             } else if (id === 'card-overall-trend') {
                 const trend = (Object.values(catTotals).length > 0) ? 12.5 : 0;
@@ -109,7 +109,7 @@ const DashboardUI = {
                 maintainAspectRatio: false,
                 plugins: {
                     legend: { display: false },
-                    tooltip: { callbacks: { label: ctx => `₱${ctx.parsed.y.toLocaleString('en-PH')}` } }
+                    tooltip: { callbacks: { label: ctx => `\u20B1${ctx.parsed.y.toLocaleString('en-PH')}` } }
                 },
                 scales: {
                     y: { beginAtZero: true, grid: { color: '#EEF1F5' }, ticks: { color: '#798EAE' } },
@@ -151,7 +151,7 @@ const DashboardUI = {
                 maintainAspectRatio: false,
                 plugins: {
                     legend: { display: false },
-                    tooltip: { callbacks: { label: ctx => `₱${ctx.parsed.x.toLocaleString('en-PH')}` } }
+                    tooltip: { callbacks: { label: ctx => `\u20B1${ctx.parsed.x.toLocaleString('en-PH')}` } }
                 },
                 scales: {
                     x: { beginAtZero: true, grid: { color: '#EEF1F5' }, ticks: { color: '#798EAE' } },
@@ -174,3 +174,4 @@ window.addEventListener('resize', () => {
     document.body.classList.toggle('charts-stacked', window.innerWidth < 990);
 });
 window.dispatchEvent(new Event('resize'));
+

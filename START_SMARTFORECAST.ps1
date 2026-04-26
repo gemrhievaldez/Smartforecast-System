@@ -42,12 +42,23 @@ if (-not $mysqlCheck) {
 }
 
 # 3. Database Setup (Required)
+
 Write-Host "[1/4] Ensuring Database is ready..." -ForegroundColor Yellow
 $env:DB_PASSWORD = "Zaine#2026"
 & $PYTHON_REL_PATH backend/create_tables.py
 & $PYTHON_REL_PATH backend/create_default_user.py
 Write-Host "      Done." -ForegroundColor Green
 Write-Host ""
+
+# Kill old servers before starting new ones
+Write-Host "[STOPPING OLD SERVERS]" -ForegroundColor Yellow
+taskkill /F /IM python.exe 2>$null | Out-Null
+Start-Sleep -Seconds 2
+net stop mysqld 2>$null | Out-Null
+Start-Sleep -Seconds 1
+Write-Host "      Old processes terminated." -ForegroundColor Green
+Write-Host ""
+
 
 # 4. Start Backend
 Write-Host "[2/4] Starting Backend API (Port 8001)..." -ForegroundColor Yellow
@@ -57,7 +68,7 @@ $backendPython = $PYTHON_REL_PATH
 if ($PYTHON_REL_PATH -eq ".\.venv\Scripts\python.exe") {
     $backendPython = "..\.venv\Scripts\python.exe"
 }
-$backendArgs = @("-ExecutionPolicy", "Bypass", "-NoExit", "-Command", "`$Host.UI.RawUI.WindowTitle = 'SmartForecast Backend'; & `"$backendPython`" server.py")
+$backendArgs = @("-ExecutionPolicy", "Bypass", "-NoExit", "-Command", "`$Host.UI.RawUI.WindowTitle = 'SmartForecast Backend'; cd '$backendWorkingDir'; & `"$backendPython`" server.py")
 Start-Process powershell -ArgumentList $backendArgs -WorkingDirectory $backendWorkingDir
 
 # Wait and check if port 8001 starts listening
@@ -108,6 +119,7 @@ Write-Host ""
 Write-Host "[4/4] Opening browser..." -ForegroundColor Yellow
 Start-Process "http://localhost:8000/html/Login.html"
 Write-Host ""
+
 
 Write-Host "============================================================" -ForegroundColor Cyan
 Write-Host "  SYSTEM IS RUNNING!" -ForegroundColor Cyan

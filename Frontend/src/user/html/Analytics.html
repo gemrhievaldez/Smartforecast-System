@@ -14,40 +14,40 @@
 </head>
 <body>
   <nav class="navbar modern-navbar">
-    <div class="navbar-section navbar-section--left">
-      <div class="brand-group">
-        <span class="brand-icon">
-          <i class="iconsax" type="bold" icon="box-1"></i>
-        </span>
-        <span class="brand-title">Expense Prediction Dashboard</span>
+      <div class="navbar-section navbar-section--left">
+        <div class="brand-group">
+          <span class="brand-icon">
+            <i class="iconsax" type="bold" icon="box-1"></i>
+          </span>
+<span class="brand-title">Analytics Dashboard</span>
+        </div>
+<span class="brand-desc">Historical expense trends and category insights from your data</span>
       </div>
-      <span class="brand-desc">Forecast based on your latest uploaded expense data for future months</span>
-    </div>
-    <div class="navbar-section navbar-section--center">
-      <div class="date-picker smart-date-picker">
-        <label for="dashboard-date-range" class="visually-hidden">Date Range</label>
-        <select id="dashboard-date-range" aria-label="Date range">
-          <option>December 1 - December 31, 2025</option>
-          <option>January 1 - January 31, 2026</option>
-          <option>February 1 - February 29, 2026</option>
-        </select>
-        <i class="iconsax calendar-icon" type="bold" icon="calendar-1"></i>
+<div class="navbar-section navbar-section--center">
+        <div class="date-picker smart-date-picker">
+          <label for="dashboard-date-range" class="visually-hidden">Date Range</label>
+          <select id="dashboard-date-range" aria-label="Date range">
+            <option>December 1 – December 31, 2025</option>
+            <option>January 1 – January 31, 2026</option>
+            <option>February 1 – February 29, 2026</option>
+          </select>
+          <i class="iconsax calendar-icon" type="bold" icon="calendar-1"></i>
+        </div>
+         <button class="rerun-btn modern-rerun-btn">
+          <i class="iconsax" type="bold" icon="refresh-circle"></i>
+          <span>Re-run Prediction</span>
+        </button>
       </div>
-      <button class="rerun-btn modern-rerun-btn">
-        <i class="iconsax" type="bold" icon="refresh-circle"></i>
-        <span>Re-run Prediction</span>
-      </button>
-    </div>
-    <div class="navbar-section navbar-section--right">
-      <button class="navbar-icon-btn notification modern-notification" aria-label="Notifications">
-        <i class="iconsax" type="bold" icon="notification"></i>
-      </button>
-      <div class="divider-vertical"></div>
-      <div class="profile modern-profile" title="Account">
-        <img src="https://i.pravatar.cc/40" alt="Profile">
+      <div class="navbar-section navbar-section--right">
+        <button class="navbar-icon-btn notification modern-notification" aria-label="Notifications">
+          <i class="iconsax" type="bold" icon="notification"></i>
+        </button>
+        <div class="divider-vertical"></div>
+        <div class="profile modern-profile" title="Account">
+<img id="userProfilePic" src="" alt="Profile" style="background: var(--gray-200); border-radius: 50%; width: 40px; height: 40px;">
+        </div>
       </div>
-    </div>
-  </nav>
+    </nav>
 
   <main class="main-content">
     <div class="main-toolbar">
@@ -69,12 +69,12 @@
     <section class="summary-grid">
       <article class="summary-card">
         <div class="card-top">
-          <p>Total Forecasted Expense</p>
+          <p>Total Expenses</p>
           <span class="chip chip-green">
             <i class="iconsax" type="bold" icon="radar-2"></i>
           </span>
         </div>
-        <h2>Php <span id="totalForecast">15,320</span></h2>
+        <h2>&#8369; <span id="totalForecast">15,320</span></h2>
         <small>Based on 6 inventory categories</small>
       </article>
 
@@ -85,7 +85,7 @@
             <i class="iconsax" type="bold" icon="trend-up"></i>
           </span>
         </div>
-        <h2>Php <span id="highestDayVal">2,800</span></h2>
+        <h2>&#8369; <span id="highestDayVal">2,800</span></h2>
         <small>April 24, 2025</small>
       </article>
 
@@ -96,7 +96,7 @@
             <i class="iconsax" type="bold" icon="trend-down"></i>
           </span>
         </div>
-        <h2>Php <span id="lowestDayVal">460</span></h2>
+        <h2>&#8369; <span id="lowestDayVal">460</span></h2>
         <small>April 7, 2025</small>
       </article>
 
@@ -107,7 +107,7 @@
             <i class="iconsax" type="bold" icon="line-graph-square-favorite"></i>
           </span>
         </div>
-        <h2>Php <span id="mostCatVal">5,600</span></h2>
+        <h2>&#8369; <span id="mostCatVal">5,600</span></h2>
         <small>Frozen Goods - 36.5% of total</small>
       </article>
     </section>
@@ -116,23 +116,39 @@
       <div class="panel forecast-panel">
         <header class="panel-header">
           <div>
-            <h3>Historical Actual vs May Forecast</h3>
+            <h3>Historical Expenses vs Month Expense Forecast</h3>
             <p class="panel-sub">Visual comparison of past spending patterns with upcoming forecast</p>
           </div>
+          <!-- Toggle removed to match design (no show/hide actual control) -->
         </header>
 
         <div class="chart-wrapper area-chart">
           <canvas id="forecastAreaChart"></canvas>
         </div>
 
-        <div class="monthly-summary-grid"></div>
+        <div class="monthly-summary-grid">
+          <div class="monthly-box">
+            <p class="month-label">March Actual</p>
+            <p class="month-value">Php <span id="marchActual">8,110</span></p>
+          </div>
+          <div class="monthly-box">
+            <p class="month-label">April Actual</p>
+            <p class="month-value">Php <span id="aprilActual">8,840</span></p>
+            <small id="aprilChange" class="month-change">+9% from March</small>
+          </div>
+          <div class="monthly-box forecast-box">
+            <p class="month-label">May Forecast</p>
+            <p class="month-value" style="color:#0b5cff">Php <span id="mayForecast">15,320</span></p>
+            <small id="mayChange" class="month-change positive">+9% from March</small>
+          </div>
+        </div>
 
         <div class="key-insights-box" role="region" aria-label="Key insights">
           <div class="insights-label">Key Insights:</div>
-          <p id="keyInsightText">Forecast insights will appear here once data loads.</p>
+          <p id="keyInsightText">May's forecasted expense of Php 15,320 represents a significant 73% increase from April's actual spending of Php 8,840. This spike is driven primarily by anticipated Frozen Goods demand increases.</p>
         </div>
       </div>
-
+      
       <div class="panel category-panel">
         <header class="panel-header">
           <div>
@@ -144,7 +160,7 @@
           <canvas id="categoryBarChart"></canvas>
         </div>
         <div class="panel-annotations">
-          <span class="note">Category contribution is based on imported raw expense records.</span>
+          <span class="note">Canned Goods account for 92.33% of May expenses.</span>
         </div>
       </div>
 
@@ -286,3 +302,5 @@
   </script>
 </body>
 </html>
+
+

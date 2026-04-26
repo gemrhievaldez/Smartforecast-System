@@ -45,7 +45,7 @@
         </button>
         <div class="divider-vertical"></div>
         <div class="profile modern-profile" title="Account">
-          <img src="https://i.pravatar.cc/40" alt="Profile">
+<img id="userProfilePic" src="" alt="Profile" style="background: var(--gray-200); border-radius: 50%; width: 40px; height: 40px;">
         </div>
       </div>
     </nav>
@@ -57,7 +57,7 @@
                     <div class="title">Total Predicted Expenses
                         <i class="iconsax" type="bold" icon="dollar-circle"></i>
                     </div>
-                    <div class="box-placeholder" role="img" aria-hidden="true">Php 14,300.00</div>
+                    <div class="box-placeholder" role="img" aria-hidden="true">&#8369; 14,300.00</div>
                     <p>Sum of all expected costs this month</p>
                 </div>
 
@@ -65,7 +65,7 @@
                     <div class="title">Top Spending Category
                         <i class="iconsax" type="bold" icon="pie-chart"></i>
                     </div>
-                    <div class="box-placeholder" role="img" aria-hidden="true">Php 4,800.00</div>
+                    <div class="box-placeholder" role="img" aria-hidden="true">&#8369; 4,800.00</div>
                     <P>Frozen Goods - Highest Projected Expenses</P>
                 </div>
 
@@ -73,7 +73,7 @@
                     <div class="title">Most Costly Product
                         <i class="iconsax" type="bold" icon="bag-2"></i>
                     </div>
-                    <div class="box-placeholder" role="img" aria-hidden="true">Php 1,700.00</div>
+                    <div class="box-placeholder" role="img" aria-hidden="true">&#8369; 1,700.00</div>
                     <p>Magnolia Chicken - Single highest item</p>
                 </div>
 
@@ -190,7 +190,7 @@
                 <i class="iconsax icon-high" type="linear" stroke-width="1.6" icon="danger"></i>
                 <span class="alert-label high">HIGH</span>
               </div>
-              <div class="insight-text high">Frozen Goods may exceed expected stock by Php 1,200.00 by April 27, 2025</div>
+              <div class="insight-text high">Frozen Goods may exceed expected stock by &#8369; 1,200.00 by April 27, 2025</div>
               <div class="insight-action-btns">
                 <button class="icon-btn"><i class="iconsax" type="linear" stroke-width="1.5" icon="flag-2"></i>Acknowledge</button>
                 <button class="icon-btn"><i class="iconsax" type="linear" stroke-width="1.5" icon="clock-1"></i>Snooze</button>
@@ -243,20 +243,20 @@
           <div class="budget-bars">
             <div class="budget-label-row">
               <span>Suggested Budget</span>
-              <span id="suggested-budget-amt">Php 13,000.00</span>
+              <span id="suggested-budget-amt">&#8369; 13,000.00</span>
             </div>
             <div class="progress-bar">
               <div class="progress-suggested" style="width: 75%"></div>
             </div>
             <div class="budget-label-row">
               <span>Current Prediction</span>
-              <span id="current-budget-amt">Php 14,300.00</span>
+              <span id="current-budget-amt">&#8369; 14,300.00</span>
             </div>
             <div class="progress-bar">
               <div class="progress-current" style="width: 90%"></div>
             </div>
             <div class="budget-label-row">
-              <span id="budget-projection-note">You're projected to exceed budget by Php 1,300.00</span>
+              <span id="budget-projection-note">You're projected to exceed budget by &#8369; 1,300.00</span>
             </div>
           </div>
         </section>
@@ -266,25 +266,8 @@
             <i class="iconsax" type="bold" icon="user-circle"></i>
             <h4>User Activity Feed</h4>
           </div>
-          <ul class="activity-feed-list">
-            <li>
-              <div class="avatar"><img src="https://randomuser.me/api/portraits/men/32.jpg" alt="user"></div>
-              <div class="activity-content">
-                <b>Maria Sanchez</b> reviewed Frozen Goods prediction. <time>2 mins ago</time>
-              </div>
-            </li>
-            <li>
-              <div class="avatar"><img src="https://randomuser.me/api/portraits/women/76.jpg" alt="user"></div>
-              <div class="activity-content">
-                <b>John Doe</b> commented on Beverages budget. <time>5 mins ago</time>
-              </div>
-            </li>
-            <li>
-              <div class="avatar"><img src="https://randomuser.me/api/portraits/men/54.jpg" alt="user"></div>
-              <div class="activity-content">
-                <b>Zara Lee</b> pinned a Smart Insight. <time>15 mins ago</time>
-              </div>
-            </li>
+<ul class="activity-feed-list">
+            <!-- Dynamic activity will be loaded here by dashboard-full.js -->
           </ul>
         </section>
       </div>
@@ -367,3 +350,5 @@
     <script src="../js/sidebar.js"></script>
 </body>
 </html>
+
+

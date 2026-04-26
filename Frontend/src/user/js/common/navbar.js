@@ -23,11 +23,12 @@ function createNavbar(options = {}) {
             ${showDatePicker ? `
             <div class="date-picker smart-date-picker">
                 <label for="dashboard-date-range" class="visually-hidden">Date Range</label>
+
+
                 <select id="dashboard-date-range" aria-label="Date range">
-                    <option>December 1 – December 31, 2025</option>
-                    <option>January 1 – January 31, 2026</option>
-                    <option>February 1 – February 29, 2026</option>
                 </select>
+
+
                 <i class="iconsax calendar-icon" type="bold" icon="calendar-1"></i>
             </div>
             ` : ''}
@@ -44,7 +45,7 @@ function createNavbar(options = {}) {
             </button>
             <div class="divider-vertical"></div>
             <div class="profile modern-profile" title="Account">
-                <img src="https://i.pravatar.cc/40" alt="Profile">
+<img id="userProfilePic" src="" alt="Profile" style="background: var(--gray-200); border-radius: 50%; width: 40px; height: 40px;">
             </div>
         </div>
     </nav>
@@ -72,16 +73,33 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
+
     // Sync date picker with localStorage after navbar is inserted
-    setTimeout(() => {
+    setTimeout(async () => {
         const dateSel = document.getElementById('dashboard-date-range');
-        if (dateSel) {
-            const savedDate = localStorage.getItem('selectedDateRange');
-            if (savedDate) dateSel.value = savedDate;
-            dateSel.addEventListener('change', () => {
-                localStorage.setItem('selectedDateRange', dateSel.value);
-                // Optionally trigger reload or update
-            });
+        if (dateSel && window.DataService) {
+            try {
+                const nextMonths = await DataService.getNextThreePredictions();
+                dateSel.innerHTML = '';
+(nextMonths.months || []).slice(0,3).forEach((monthKey, i) => {
+                    const label = DataService.formatMonthLabel(monthKey);
+                    const option = document.createElement('option');
+                    option.value = label;
+                    const suffix = i === 0 ? ' (Next Month)' : i === 1 ? ' (+2 months)' : ' (+3 months)';
+                    option.textContent = `${label}${suffix}`;
+                    dateSel.appendChild(option);
+                });
+                const savedDate = localStorage.getItem('selectedDateRange');
+                if (savedDate && dateSel.querySelector(`[value="${savedDate}"]`)) {
+                    dateSel.value = savedDate;
+                }
+                dateSel.addEventListener('change', () => {
+                    localStorage.setItem('selectedDateRange', dateSel.value);
+                });
+            } catch (err) {
+                console.error('Navbar date load failed:', err);
+            }
         }
-    }, 0);
+    }, 500);
 });
+

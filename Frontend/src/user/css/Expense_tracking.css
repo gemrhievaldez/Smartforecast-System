@@ -14,22 +14,26 @@
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background: #f1f5f9;
     color: var(--gray-800);
-    margin-left: 240px;   /* Sidebar width */
-    margin-top: 80px;     /* Navbar height */
-    padding: 24px;
-    transition: margin-left 0.4s ease;
+    overflow-x: hidden;
   }
 
-  body.sidebar-collapsed {
-    margin-left: 90px;    /* Collapsed sidebar width */
+  .expense-tracking-main {
+    min-width: 0;
+    background: transparent;
   }
 
-  .container {
+  .expense-tracking-main.is-loading {
+    opacity: 0.82;
+    transition: opacity 0.2s ease;
+  }
+
+  .expense-tracking-main .container {
     max-width: 1400px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
     gap: 24px;
+    width: 100%;
   }
 
   .header-section {
@@ -300,6 +304,12 @@
     background: var(--gray-100);
   }
 
+  .pagination .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
   .charts-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
@@ -331,7 +341,7 @@
   }
 
   @media (max-width: 1024px) {
-    .header-section { flex-direction: column; align-items: stretch; }
-    .filter-grid { grid-template-columns: 1fr; }
-    .charts-grid { grid-template-columns: 1fr; }
+    .expense-tracking-main .header-section { flex-direction: column; align-items: stretch; }
+    .expense-tracking-main .filter-grid { grid-template-columns: 1fr; }
+    .expense-tracking-main .charts-grid { grid-template-columns: 1fr; }
   }

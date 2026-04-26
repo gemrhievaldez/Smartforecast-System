@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account | SmartForecast</title>
+  <link rel="stylesheet" href="../css/register.css" />
+  <script src="https://grxvityhj.github.io/iconsax/script.js"></script>
+</head>
+<body>
+  <img src="../assets/LOGO.jpg" alt="SmartForecast Logo" class="logo" />
+
+  <div class="auth-wrapper">
+    <section class="auth-panel">
+      <div class="auth-header">
+        <h1>Create your SmartForecast account</h1>
+        <p>Business owners and staff can self-register. Admin accounts are provisioned separately.</p>
+      </div>
+
+      <form id="register-form">
+        <div class="role-toggle">
+          <input type="radio" name="role" id="role-owner" value="businessowner" checked />
+          <label for="role-owner">Business Owner</label>
+          <input type="radio" name="role" id="role-staff" value="staff" />
+          <label for="role-staff">Staff</label>
+        </div>
+
+        <div class="form-group">
+          <label for="full_name">Full Name</label>
+          <div class="input-wrap">
+            <input type="text" id="full_name" name="full_name" placeholder="Juan Dela Cruz" required />
+            <i class="iconsax" type="bold" icon="user-round"></i>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="username">Username</label>
+          <div class="input-wrap">
+            <input type="text" id="username" name="username" placeholder="juan.dc" required />
+            <i class="iconsax" type="bold" icon="user-round"></i>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <div class="input-wrap">
+            <input type="email" id="email" name="email" placeholder="you@company.com" required />
+            <i class="iconsax" type="bold" icon="mail"></i>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-wrap">
+            <input type="password" id="password" name="password" placeholder="Create a secure password" required />
+            <i class="iconsax" type="bold" icon="lock-1"></i>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="confirm_password">Confirm Password</label>
+          <div class="input-wrap">
+            <input type="password" id="confirm_password" name="confirm_password" placeholder="Repeat your password" required />
+            <i class="iconsax" type="bold" icon="lock-1"></i>
+          </div>
+        </div>
+        <small class="password-hint">Minimum 8 characters, with uppercase, lowercase, and a number.</small>
+
+        <div class="status-message" id="status-message" aria-live="polite"></div>
+
+        <button type="submit" class="primary-btn">Create account</button>
+
+        <div class="form-footer">
+          Already have an account?
+          <a href="Login.html">Log in</a>
+        </div>
+      </form>
+    </section>
+
+    <aside class="preview-panel">
+      <div class="preview-copy">
+        <h2>Forecast smarter</h2>
+        <p>Visualize expense trends, align budgets, and keep your team on the same page.</p>
+      </div>
+      <img src="../assets/Dashboard.jpg" alt="SmartForecast preview" />
+    </aside>
+  </div>
+
+  <script src="../js/register.js"></script>
+</body>
+</html>

@@ -2,6 +2,9 @@ const CATEGORIES = ['Beverages', 'Frozen Goods', 'Canned Goods', 'Snacks', 'Cond
 let allocationChartInstance = null;
 let monthMap = {};
 const BUDGET_PROJECTION_SYNC_KEY = 'sf_budget_projection_sync_v1';
+const AUTO_SAVE_SUGGESTED_KEY = 'sf_budget_autosave_suggested_v1';
+let autoSaveTimer = null;
+let autoSaveInFlight = false;
 
 function getStoredJson(key, fallback) {
     try {
@@ -14,6 +17,60 @@ function getStoredJson(key, fallback) {
 
 function setStoredJson(key, value) {
     localStorage.setItem(key, JSON.stringify(value));
+}
+
+function refreshIcons() {
+    const iconsax = window.iconsax || window.Iconsax;
+    if (!iconsax) {
+        setTimeout(() => {
+            const retry = window.iconsax || window.Iconsax;
+            if (!retry) return;
+            if (typeof retry.replace === 'function') retry.replace();
+            if (typeof retry.refresh === 'function') retry.refresh();
+            if (typeof retry.init === 'function') retry.init();
+        }, 200);
+        return;
+    }
+    if (typeof iconsax.replace === 'function') iconsax.replace();
+    if (typeof iconsax.refresh === 'function') iconsax.refresh();
+    if (typeof iconsax.init === 'function') iconsax.init();
+}
+
+function applyStatusIcon(statusEl, type) {
+    if (!statusEl) return;
+    const map = {
+        over: { icon: 'trend-up', fallback: '▲' },
+        under: { icon: 'trend-down', fallback: '▼' },
+        ontrack: { icon: 'tick-circle', fallback: '●' }
+    };
+    const data = map[type] || map.ontrack;
+    statusEl.innerHTML = `<span class="status-fallback">${data.fallback}</span><i class="iconsax" type="bold" icon="${data.icon}"></i>`;
+}
+
+function notify(level, message, options = {}) {
+    const type = String(level || 'info').toLowerCase();
+    const opts = typeof options === 'boolean' ? { push: options } : (options || {});
+    if (window.NotificationService) {
+        if (type === 'success') NotificationService.success(message);
+        else if (type === 'error') NotificationService.error(message);
+        else NotificationService.info(message);
+    }
+    if (opts.push !== false && window.DataService?.pushNavbarNotifications) {
+        DataService.pushNavbarNotifications([{
+            level: type,
+            message,
+            href: opts.href || '',
+            target: opts.target || ''
+        }]);
+    }
+}
+
+function getAutoSaveSuggested() {
+    return localStorage.getItem(AUTO_SAVE_SUGGESTED_KEY) === 'true';
+}
+
+function setAutoSaveSuggested(value) {
+    localStorage.setItem(AUTO_SAVE_SUGGESTED_KEY, value ? 'true' : 'false');
 }
 
 function saveProjectionSnapshot(monthKey, suggested, predicted) {
@@ -41,7 +98,60 @@ function monthFromDropdown() {
 }
 
 function money(value) {
-    return `Php ${(parseFloat(value) || 0).toLocaleString('en-PH', { minimumFractionDigits: 2 })}`;
+    return `\u20B1 ${(parseFloat(value) || 0).toLocaleString('en-PH', { minimumFractionDigits: 2 })}`;
+}
+
+function updatePlannerSuggestions(budgets) {
+    const grid = document.querySelector('.form-grid');
+    if (!grid) return;
+    budgets.forEach((item) => {
+        const field = grid.querySelector(`.budget-field[data-category="${item.category}"]`);
+        if (!field) return;
+        const input = field.querySelector('input[type="number"]');
+        const chip = field.querySelector('.suggest-chip');
+        const forecastBase = item.actual_amount > 0 ? item.actual_amount : 0;
+        const suggested = forecastBase > 0
+            ? forecastBase * 1.05
+            : (item.budgeted_amount > 0 ? item.budgeted_amount : 0);
+
+        if (input) {
+            input.value = item.budgeted_amount > 0 ? String(item.budgeted_amount) : '';
+            input.dataset.suggested = suggested > 0 ? String(suggested) : '';
+        }
+
+        if (chip) {
+            if (suggested > 0) {
+                chip.textContent = `Use suggested ${money(suggested)}`;
+                chip.disabled = false;
+            } else {
+                chip.textContent = 'No suggestion yet';
+                chip.disabled = true;
+            }
+            const current = parseFloat(input?.value || 0);
+            chip.classList.toggle('applied', suggested > 0 && Math.abs(current - suggested) < 0.01);
+        }
+    });
+}
+
+function hasBudgetValues() {
+    const inputs = document.querySelectorAll('.form-grid input[type="number"]');
+    return Array.from(inputs).some((input) => parseFloat(input.value || 0) > 0);
+}
+
+function scheduleAutoSave(note) {
+    if (!getAutoSaveSuggested()) return;
+    if (autoSaveTimer) clearTimeout(autoSaveTimer);
+    autoSaveTimer = setTimeout(async () => {
+        if (autoSaveInFlight) return;
+        if (!hasBudgetValues()) return;
+        autoSaveInFlight = true;
+        try {
+            if (note) notify('info', note, { target: '.planner-panel' });
+            await saveBudgetPlan();
+        } finally {
+            autoSaveInFlight = false;
+        }
+    }, 700);
 }
 
 function currentLabelForMonth(monthKey) {
@@ -142,7 +252,7 @@ async function loadBudgets() {
         displayBudgets(merged, metricsData.metrics || []);
     } catch (err) {
         console.error('Budget load error:', err);
-        NotificationService.error('Unable to load budgets right now.');
+        notify('error', 'Unable to load budgets right now.');
     }
 }
 
@@ -169,6 +279,9 @@ function displayBudgets(budgets, metricRows = []) {
         const label = card.querySelector('.progress-label');
         const status = card.querySelector('.status-pill');
 
+        if (status) status.classList.remove('over', 'under', 'ontrack');
+        if (label) label.classList.remove('over', 'under', 'ontrack');
+
         if (fill) {
             fill.style.width = `${Math.min(100, Math.max(0, ratio))}%`;
             if (ratio > 100) fill.style.background = '#ef4444';
@@ -178,13 +291,19 @@ function displayBudgets(budgets, metricRows = []) {
         if (label) {
             if (variance > 0) {
                 label.innerHTML = `<i class="iconsax" type="bold" icon="trend-up"></i> ${ratio.toFixed(1)}% used, +${money(variance)} over budget`;
-                if (status) status.innerHTML = '<i class="iconsax" type="bold" icon="trend-up"></i>';
+                applyStatusIcon(status, 'over');
+                if (status) status.classList.add('over');
+                label.classList.add('over');
             } else if (variance < 0) {
                 label.innerHTML = `<i class="iconsax" type="bold" icon="trend-down"></i> ${ratio.toFixed(1)}% used, ${money(Math.abs(variance))} under budget`;
-                if (status) status.innerHTML = '<i class="iconsax" type="bold" icon="trend-down"></i>';
+                applyStatusIcon(status, 'under');
+                if (status) status.classList.add('under');
+                label.classList.add('under');
             } else {
                 label.textContent = `${ratio.toFixed(1)}% used, on budget`;
-                if (status) status.innerHTML = '<i class="iconsax" type="bold" icon="tick-circle"></i>';
+                applyStatusIcon(status, 'ontrack');
+                if (status) status.classList.add('ontrack');
+                label.classList.add('ontrack');
             }
         }
     });
@@ -218,6 +337,14 @@ function displayBudgets(budgets, metricRows = []) {
 
     drawAllocationChart(budgets);
     updateBudgetAlerts(budgets);
+    updatePlannerSuggestions(budgets);
+    refreshIcons();
+    document.querySelectorAll('.status-pill').forEach((pill) => {
+        if (pill.querySelector('svg')) {
+            const fallback = pill.querySelector('.status-fallback');
+            if (fallback) fallback.remove();
+        }
+    });
 }
 
 function updateProjectionStrip(monthKey, totalBudget, totalPredicted) {
@@ -299,15 +426,15 @@ function updateBudgetAlerts(budgets) {
 
     over.forEach((b) => {
         html += `<li><span class="alert-icon over">!</span><div><p>Alert: ${b.category} exceeded budget by ${money(b.actual_amount - b.budgeted_amount)}</p><small>Review usage or adjust allocation.</small></div></li>`;
-        notices.push({ level: 'high', message: `${b.category} exceeded budget by ${money(b.actual_amount - b.budgeted_amount)}.` });
+        notices.push({ level: 'high', message: `${b.category} exceeded budget by ${money(b.actual_amount - b.budgeted_amount)}.`, target: '.alerts-panel' });
     });
     if (under.length && html.length < 3) {
         html += `<li><span class="alert-icon tip">i</span><div><p>Tip: ${under.map((b) => b.category).join(', ')} are under budget</p><small>Consider reallocating to high-growth categories.</small></div></li>`;
-        notices.push({ level: 'info', message: `${under.map((b) => b.category).join(', ')} are under budget and can be reallocated.` });
+        notices.push({ level: 'info', message: `${under.map((b) => b.category).join(', ')} are under budget and can be reallocated.`, target: '.alerts-panel' });
     }
     if (!html) {
         html = '<li><span class="alert-icon tip">i</span><div><p>All categories on track</p><small>No alerts at this time.</small></div></li>';
-        notices.push({ level: 'info', message: 'All categories are on track with current budget plan.' });
+        notices.push({ level: 'info', message: 'All categories are on track with current budget plan.', target: '.alerts-panel' });
     }
     list.innerHTML = html;
     DataService.pushNavbarNotifications(notices);
@@ -317,11 +444,11 @@ async function syncBudgetWithExpenses() {
     const month = monthFromDropdown();
     try {
         await DataService.syncBudgets(month);
-        NotificationService.success('Budgets synced with expense tracking.');
+        notify('success', 'Budgets synced with expense tracking.');
         await loadBudgets();
     } catch (err) {
         console.error('Sync error:', err);
-        NotificationService.error(err.message || 'Sync failed.');
+        notify('error', err.message || 'Sync failed.');
     }
 }
 
@@ -338,7 +465,7 @@ function exportBudgetReport() {
         })
         .catch((err) => {
             console.error('Export error:', err);
-            NotificationService.error('Unable to export budget report.');
+            notify('error', 'Unable to export budget report.');
         });
 }
 
@@ -361,10 +488,10 @@ async function saveBudgetPlan() {
             saved += 1;
         }
         if (saved === 0) {
-            NotificationService.info('No valid budget amounts entered.');
+            notify('info', 'No valid budget amounts entered.', { target: '.planner-panel' });
             return;
         }
-        NotificationService.success(`Saved ${saved} budget categories.`);
+        notify('success', `Saved ${saved} budget categories.`, { target: '.planner-panel' });
         const dateSelect = document.getElementById('dashboard-date-range');
         const planner = document.getElementById('monthSelect');
         if (dateSelect && planner) {
@@ -378,7 +505,7 @@ async function saveBudgetPlan() {
         await loadBudgets();
     } catch (err) {
         console.error('Save budget error:', err);
-        NotificationService.error(err.message || 'Failed to save budget plan.');
+        notify('error', err.message || 'Failed to save budget plan.');
     }
 }
 
@@ -398,6 +525,65 @@ document.addEventListener('DOMContentLoaded', async () => {
     await setupMonthDropdown();
     loadProjectionFromSync(monthFromDropdown());
 
+    const autoToggle = document.getElementById('autoSaveSuggested');
+    if (autoToggle) {
+        autoToggle.checked = getAutoSaveSuggested();
+        autoToggle.addEventListener('change', () => {
+            setAutoSaveSuggested(autoToggle.checked);
+            notify('info', autoToggle.checked
+                ? 'Auto-save enabled for suggested budgets.'
+                : 'Auto-save disabled for suggested budgets.', { target: '.planner-panel' });
+            if (autoToggle.checked) {
+                scheduleAutoSave('Auto-saving current budget entries...');
+            }
+        });
+    }
+
+    const formGrid = document.querySelector('.form-grid');
+    if (formGrid) {
+        formGrid.addEventListener('click', (event) => {
+            const chip = event.target.closest('.suggest-chip');
+            if (!chip) return;
+            const category = chip.dataset.category || '';
+            const field = formGrid.querySelector(`.budget-field[data-category="${category}"]`);
+            const input = field?.querySelector('input[type="number"]');
+            const suggested = parseFloat(input?.dataset.suggested || 0);
+            const current = parseFloat(input?.value || 0);
+            if (!input || !(suggested > 0)) {
+                notify('info', `No suggested budget available for ${category || 'this category'}.`, { target: '.planner-panel' });
+                return;
+            }
+            const wasApplied = chip.classList.contains('applied') || Math.abs(current - suggested) < 0.01;
+            if (wasApplied) {
+                const prev = input.dataset.prevValue;
+                const prevNum = parseFloat(prev || 0);
+                input.value = (prev != null && Math.abs(prevNum - suggested) >= 0.01) ? prev : '';
+                delete input.dataset.prevValue;
+                chip.classList.remove('applied');
+                notify('info', `Removed suggested budget for ${category}.`, { target: '.planner-panel' });
+                scheduleAutoSave(`Auto-saving removed suggestion for ${category}...`);
+                return;
+            }
+
+            input.dataset.prevValue = input.value || '';
+            input.value = String(suggested.toFixed(2));
+            chip.classList.add('applied');
+            notify('success', `Applied suggested budget for ${category}: ${money(suggested)}.`, { target: '.planner-panel' });
+            scheduleAutoSave(`Auto-saving suggested budget for ${category}...`);
+        });
+
+        formGrid.addEventListener('input', (event) => {
+            const input = event.target.closest('input[type="number"]');
+            if (!input) return;
+            const field = input.closest('.budget-field');
+            const chip = field?.querySelector('.suggest-chip');
+            const suggested = parseFloat(input.dataset.suggested || 0);
+            const current = parseFloat(input.value || 0);
+            if (chip) chip.classList.toggle('applied', suggested > 0 && Math.abs(current - suggested) < 0.01);
+            scheduleAutoSave('Auto-saving budget changes...');
+        });
+    }
+
     const dateSel = document.getElementById('dashboard-date-range');
     if (dateSel) {
         dateSel.addEventListener('change', () => {
@@ -414,11 +600,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         rerun.addEventListener('click', async () => {
             try {
                 await DataService.generatePredictions();
-                NotificationService.success('Prediction refreshed based on latest imported expense data.');
+                notify('success', 'Prediction refreshed based on latest imported expense data.');
                 await setupMonthDropdown();
                 await loadBudgets();
             } catch (err) {
-                NotificationService.error(err.message || 'Failed to rerun prediction.');
+                notify('error', err.message || 'Failed to rerun prediction.');
             }
         });
     }
@@ -440,3 +626,5 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
     loadBudgets();
 });
+
+

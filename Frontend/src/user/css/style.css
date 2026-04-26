@@ -96,3 +96,20 @@ body {
     transform: translateY(-2px);
     box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
 }
+
+.signup-hint {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #2b0a28;
+}
+
+.signup-link {
+    margin-left: 6px;
+    color: #7a4b63;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.signup-link:hover {
+    text-decoration: underline;
+}

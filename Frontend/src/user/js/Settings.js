@@ -505,6 +505,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 reader.onload = async function (readEvent) {
                     pendingProfilePicture = String(readEvent.target?.result || '');
                     applyProfileImages(pendingProfilePicture);
+                    updateLocalUser({ profile_picture: pendingProfilePicture });
                     try {
                         await persistProfile('Profile picture updated successfully.');
                     } catch (err) {

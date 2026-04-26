@@ -24,6 +24,7 @@
     let graphsReady = false;
     let monthLabelMap = {};
     let lastInsightSignature = "";
+    let activeDashboardLoadToken = 0;
 
     function toFloat(value, fallback = 0) {
         const n = parseFloat(value);
@@ -31,7 +32,7 @@
     }
 
     function peso(value) {
-        return `Php ${toFloat(value).toLocaleString("en-PH", { minimumFractionDigits: 2 })}`;
+        return `\u20B1 ${toFloat(value).toLocaleString("en-PH", { minimumFractionDigits: 2 })}`;
     }
 
     function hexToRgba(hex, alpha) {
@@ -150,6 +151,49 @@
         return weights.map((w) => w / sum);
     }
 
+    function buildHistoricalDailyWeights(expenseRows, category, monthKey, totalDays) {
+        const rows = (expenseRows || []).filter((row) => {
+            if (!row) return false;
+            if (category && category !== "all" && row.category !== category) return false;
+            return !!(row.date || row.day || row.created_at);
+        });
+
+        if (!rows.length) return buildNormalizedDailyWeights(totalDays);
+
+        const weekdayTotals = Array.from({ length: 7 }, () => 0);
+        const weekdayCounts = Array.from({ length: 7 }, () => 0);
+        rows.slice(-240).forEach((row) => {
+            const raw = row.date || row.day || row.created_at;
+            const dt = new Date(raw);
+            if (Number.isNaN(dt.getTime())) return;
+            const weekday = (dt.getDay() + 6) % 7;
+            weekdayTotals[weekday] += toFloat(row.total_cost);
+            weekdayCounts[weekday] += 1;
+        });
+
+        const weekdayAverages = weekdayTotals.map((sum, idx) => (
+            weekdayCounts[idx] ? (sum / weekdayCounts[idx]) : 0
+        ));
+        const populated = weekdayAverages.filter((value) => value > 0);
+        const fallbackWeight = populated.length
+            ? (populated.reduce((sum, value) => sum + value, 0) / populated.length)
+            : 1;
+
+        const [year, month] = String(monthKey).split("-").map(Number);
+        const weights = Array.from({ length: totalDays }, (_, i) => {
+            const date = new Date(year, (month || 1) - 1, i + 1);
+            const weekday = (date.getDay() + 6) % 7;
+            const weekdayWeight = weekdayAverages[weekday] > 0 ? weekdayAverages[weekday] : fallbackWeight;
+            const progress = totalDays > 1 ? (i / (totalDays - 1)) : 0;
+            const ramp = 1 + ((progress - 0.5) * 0.10);
+            const wave = 1 + (0.08 * Math.sin((2 * Math.PI * (i + 1)) / Math.max(totalDays, 1)));
+            return Math.max(weekdayWeight * ramp * wave, 0.05);
+        });
+
+        const sum = weights.reduce((acc, value) => acc + value, 0) || 1;
+        return weights.map((value) => value / sum);
+    }
+
     function distributeAmount(amount, normalizedWeights) {
         const total = Math.max(toFloat(amount), 0);
         return normalizedWeights.map((w) => +(total * w).toFixed(2));
@@ -169,6 +213,32 @@
         const d = new Date(year, (month || 1) - 1, 1);
         if (Number.isNaN(d.getTime())) return String(monthKey);
         return d.toLocaleDateString("en-US", { month: "short", year: "numeric" });
+    }
+
+    function getLatestActualMonthKey(expenseRows) {
+        let latest = "";
+        (expenseRows || []).forEach((row) => {
+            const raw = row?.date || row?.day || row?.created_at;
+            if (!raw) return;
+            const key = String(raw).slice(0, 7);
+            if (!/^\d{4}-\d{2}$/.test(key)) return;
+            if (key > latest) latest = key;
+        });
+        return latest || null;
+    }
+
+    function buildMonthlyCategoryTotals(expenseRows, monthKey) {
+        const totals = {};
+        (expenseRows || []).forEach((row) => {
+            const raw = row?.date || row?.day || row?.created_at;
+            if (!raw) return;
+            const key = String(raw).slice(0, 7);
+            if (monthKey && key !== monthKey) return;
+            const category = row?.category;
+            if (!category) return;
+            totals[category] = (totals[category] || 0) + toFloat(row?.total_cost);
+        });
+        return totals;
     }
 
     async function configureDashboardMonthPicker() {
@@ -324,6 +394,7 @@
         const interval = selectedTrendInterval();
         const categoryFilter = selectedTrendCategory();
         const categories = categoryFilter === "all" ? CATEGORIES : [categoryFilter];
+        const expenseRows = state.expenses?.expenses || [];
 
         if (interval === "monthly") {
             const months = (state.months && state.months.length) ? state.months : [state.selectedMonth];
@@ -348,7 +419,6 @@
         const selectedPred = getMonthPredictionRecord(state, monthKey);
         const predByCat = selectedPred.predictions || {};
         const totalDays = daysInMonth(monthKey);
-        const weights = buildNormalizedDailyWeights(totalDays);
         const dailyLabels = buildDailyLabels(monthKey, totalDays);
 
         if (interval === "daily") {
@@ -356,7 +426,10 @@
                 category: cat,
                 label: `${cat} (Daily Forecast)`,
                 borderColor: COLOR_MAP[cat] || "#6C63FF",
-                data: distributeAmount(predByCat[cat], weights)
+                data: distributeAmount(
+                    predByCat[cat],
+                    buildHistoricalDailyWeights(expenseRows, cat, monthKey, totalDays)
+                )
             }));
             return {
                 labels: dailyLabels,
@@ -367,7 +440,10 @@
 
         const weeklyLabels = Array.from({ length: Math.ceil(totalDays / 7) }, (_, i) => `Week ${i + 1}`);
         const datasets = categories.map((cat) => {
-            const daily = distributeAmount(predByCat[cat], weights);
+            const daily = distributeAmount(
+                predByCat[cat],
+                buildHistoricalDailyWeights(expenseRows, cat, monthKey, totalDays)
+            );
             return {
                 category: cat,
                 label: `${cat} (Weekly Forecast)`,
@@ -431,7 +507,7 @@
                 scales: {
                     y: {
                         beginAtZero: true,
-                        ticks: { callback: (v) => `Php ${Number(v).toLocaleString("en-PH")}` }
+                        ticks: { callback: (v) => `\u20B1 ${Number(v).toLocaleString("en-PH")}` }
                     },
                     x: { grid: { display: false } }
                 }
@@ -510,7 +586,7 @@
                 scales: {
                     x: {
                         beginAtZero: true,
-                        ticks: { callback: (v) => `Php ${Number(v).toLocaleString("en-PH")}` }
+                        ticks: { callback: (v) => `\u20B1 ${Number(v).toLocaleString("en-PH")}` }
                     }
                 }
             }
@@ -579,33 +655,148 @@
         const nodes = Array.from(document.querySelectorAll(".smart-insights-alert-grid .insight-box"));
         if (!nodes.length) return;
 
-        const actualByCat = {};
-        (state.summary.summary || []).forEach((row) => {
-            actualByCat[row.category] = toFloat(row.total);
-        });
+        function ensureBadges(node) {
+            const label = node.querySelector(".alert-label");
+            if (!label) return { label: null, ackBadge: null };
+
+            let ackBadge = node.querySelector(".insight-badge");
+            if (!ackBadge) {
+                ackBadge = document.createElement("span");
+                ackBadge.className = "insight-badge";
+                ackBadge.setAttribute("title", "Acknowledged");
+                label.insertAdjacentElement("afterend", ackBadge);
+            }
+
+            return { label, ackBadge };
+        }
+
+        function setAckBadge(ackBadge, acknowledged) {
+            if (!ackBadge) return;
+            if (acknowledged) {
+                ackBadge.textContent = "ACK";
+                ackBadge.style.display = "inline-flex";
+            } else {
+                ackBadge.textContent = "";
+                ackBadge.style.display = "none";
+            }
+        }
+
+        function ensureInsightStats(node) {
+            const text = node.querySelector(".insight-text");
+            if (!text) return null;
+
+            let stats = node.querySelector(".insight-stats");
+            if (!stats) {
+                stats = document.createElement("div");
+                stats.className = "insight-stats";
+                text.insertAdjacentElement("afterend", stats);
+            }
+            return stats;
+        }
+
+        function hideInsightStats(node) {
+            const stats = node.querySelector(".insight-stats");
+            if (!stats) return;
+            stats.innerHTML = "";
+            stats.style.display = "none";
+        }
+
+        function renderInsightStats(node, item) {
+            const stats = ensureInsightStats(node);
+            if (!stats || !item) return;
+
+            const deltaValue = Math.abs(toFloat(item.variance));
+            const deltaLabel = item.variance < 0 ? "Saved" : item.variance > 0 ? "Extra" : "Variance";
+            const deltaClass = item.variance < 0 ? "savings" : item.variance > 0 ? "overrun" : "neutral";
+            const deltaText = deltaValue > 0 ? peso(deltaValue) : "On target";
+
+            stats.style.display = "";
+            stats.innerHTML = `
+                <div class="insight-stat neutral">
+                    <small>Actual</small>
+                    <strong>${peso(item.actual)}</strong>
+                </div>
+                <div class="insight-stat neutral">
+                    <small>Forecast</small>
+                    <strong>${peso(item.predicted)}</strong>
+                </div>
+                <div class="insight-stat ${deltaClass}">
+                    <small>${deltaLabel}</small>
+                    <strong>${deltaText}</strong>
+                </div>
+            `;
+        }
+
+        const expenseRows = state.expenses?.expenses || [];
+        const latestActualMonth = getLatestActualMonthKey(expenseRows);
+        const actualByCat = latestActualMonth ? buildMonthlyCategoryTotals(expenseRows, latestActualMonth) : {};
         const selectedPred = getMonthPredictionRecord(state, state.selectedMonth);
         const predByCat = selectedPred.predictions || {};
+        const forecastLabel = DataService.formatMonthLabel(state.selectedMonth);
+        const actualLabel = latestActualMonth ? DataService.formatMonthLabel(latestActualMonth) : null;
+        const hasForecast = Object.values(predByCat).some((v) => toFloat(v) > 0);
+        const hasActual = latestActualMonth && Object.values(actualByCat).some((v) => toFloat(v) > 0);
+
+        if (!hasForecast || !hasActual) {
+            nodes.forEach((node, index) => {
+                if (index > 0) {
+                    node.style.display = "none";
+                    return;
+                }
+                node.style.display = "";
+                node.classList.remove("high-alert", "medium-alert", "low-alert", "stable-alert", "insight-acknowledged");
+                node.classList.add("stable-alert");
+                const text = node.querySelector(".insight-text");
+                const { label, ackBadge } = ensureBadges(node);
+                if (text) {
+                    text.textContent = !hasForecast
+                        ? "No forecast data yet. Re-run prediction after importing expenses."
+                        : "No actual expense data yet. Upload expenses to compare forecast accuracy.";
+                }
+                hideInsightStats(node);
+                if (label) label.textContent = "STABLE";
+                setAckBadge(ackBadge, false);
+                const buttons = node.querySelectorAll(".insight-action-btns .icon-btn");
+                buttons.forEach((btn) => { btn.style.display = "none"; });
+            });
+            return;
+        }
 
         const insightRows = CATEGORIES.map((category) => {
             const actual = toFloat(actualByCat[category]);
             const predicted = toFloat(predByCat[category]);
-            const ratio = actual > 0 ? (predicted / actual) : (predicted > 0 ? 1.2 : 1);
             const variance = predicted - actual;
             let level = "stable";
-            let message = `${category} is stable with minimal change.`;
+            let message = `${category} forecast is close to recent actuals.`;
 
-            if (ratio >= 1.2) {
-                level = "high";
-                message = `${category} is projected to increase by ${peso(Math.abs(variance))}. Tighten controls.`;
-            } else if (ratio >= 1.05) {
+            if (actual <= 0 && predicted <= 0) {
+                level = "stable";
+                message = `${category} has no recent spend in ${actualLabel}. Forecast for ${forecastLabel} is still flat, so there is no meaningful savings signal yet.`;
+            } else if (actual <= 0) {
                 level = "medium";
-                message = `${category} shows moderate increase (${peso(Math.abs(variance))}). Monitor closely.`;
-            } else if (ratio <= 0.85) {
-                level = "low";
-                message = `${category} is trending lower by ${peso(Math.abs(variance))}. Reallocation is possible.`;
+                message = `${category} has no recorded spend in ${actualLabel}, but forecast for ${forecastLabel} is ${peso(predicted)}. Review recent tracking before treating this as planned spending.`;
+            } else {
+                const pctChange = (variance / actual) * 100;
+                const absPct = Math.abs(pctChange);
+
+                if (pctChange >= 20) {
+                    level = "high";
+                } else if (pctChange >= 8) {
+                    level = "medium";
+                } else if (pctChange <= -15) {
+                    level = "low";
+                }
+
+                if (variance > 0) {
+                    message = `${category} forecast for ${forecastLabel} is ${absPct.toFixed(1)}% higher than actual ${actualLabel} (${peso(predicted)} vs ${peso(actual)}), pointing to about ${peso(variance)} in additional spend.`;
+                } else if (variance < 0) {
+                    message = `${category} forecast for ${forecastLabel} is ${absPct.toFixed(1)}% lower than actual ${actualLabel} (${peso(predicted)} vs ${peso(actual)}), which could save about ${peso(Math.abs(variance))}.`;
+                } else {
+                    message = `${category} forecast for ${forecastLabel} matches actual ${actualLabel} at ${peso(predicted)}.`;
+                }
             }
 
-            return { category, actual, predicted, ratio, variance, level, message, score: Math.abs(variance) };
+            return { category, actual, predicted, variance, level, message, score: Math.abs(variance) };
         }).sort((a, b) => b.score - a.score);
 
         const visibleInsights = insightRows.slice(0, nodes.length);
@@ -635,11 +826,11 @@
             if (itemState.acknowledged) node.classList.add("insight-acknowledged");
 
             const text = node.querySelector(".insight-text");
-            const badge = node.querySelector(".alert-label, .insight-badge");
+            const { label, ackBadge } = ensureBadges(node);
             if (text) text.textContent = item.message;
-            if (badge) {
-                badge.textContent = itemState.acknowledged ? "ACK" : item.level.toUpperCase();
-            }
+            renderInsightStats(node, item);
+            if (label) label.textContent = item.level.toUpperCase();
+            setAckBadge(ackBadge, itemState.acknowledged);
 
             const actionButtons = node.querySelectorAll(".insight-action-btns .icon-btn");
             const ackBtn = actionButtons[0];
@@ -690,9 +881,11 @@
             nodes[0].classList.remove("high-alert", "medium-alert", "low-alert", "stable-alert");
             nodes[0].classList.add("stable-alert");
             const text = nodes[0].querySelector(".insight-text");
-            const badge = nodes[0].querySelector(".alert-label, .insight-badge");
+            const { label, ackBadge } = ensureBadges(nodes[0]);
             if (text) text.textContent = "All smart insights are currently snoozed or acknowledged.";
-            if (badge) badge.textContent = "STABLE";
+            hideInsightStats(nodes[0]);
+            if (label) label.textContent = "STABLE";
+            setAckBadge(ackBadge, false);
             const buttons = nodes[0].querySelectorAll(".insight-action-btns .icon-btn");
             buttons.forEach((btn) => { btn.style.display = "none"; });
         } else {
@@ -711,8 +904,12 @@
 
     async function loadDashboard() {
         const month = selectedBaseMonth();
+        const loadToken = ++activeDashboardLoadToken;
+        const mainContent = document.querySelector(".main-content");
+        if (mainContent) mainContent.setAttribute("aria-busy", "true");
         try {
             const state = await fetchDashboardState(month);
+            if (loadToken !== activeDashboardLoadToken) return;
             renderCards(state);
             renderActivity(state);
             renderTrainingScores(state);
@@ -722,13 +919,24 @@
                 renderBarChart(state);
             }
         } catch (err) {
+            if (loadToken !== activeDashboardLoadToken) return;
             console.error("Dashboard load error:", err);
             NotificationService.error("Unable to load dashboard data. Please try again.");
+        } finally {
+            if (loadToken === activeDashboardLoadToken && mainContent) {
+                mainContent.removeAttribute("aria-busy");
+            }
         }
     }
 
     async function rerunPrediction() {
+        const rerunBtn = document.querySelector(".rerun-btn");
         try {
+            if (rerunBtn) {
+                rerunBtn.disabled = true;
+                rerunBtn.setAttribute("aria-busy", "true");
+                rerunBtn.style.opacity = "0.72";
+            }
             const result = await DataService.generatePredictions();
             await configureDashboardMonthPicker();
             NotificationService.success("Predictions regenerated using latest imported data.");
@@ -740,6 +948,12 @@
         } catch (err) {
             console.error("Prediction rerun error:", err);
             NotificationService.error(err.message || "Prediction rerun failed.");
+        } finally {
+            if (rerunBtn) {
+                rerunBtn.disabled = false;
+                rerunBtn.removeAttribute("aria-busy");
+                rerunBtn.style.opacity = "";
+            }
         }
     }
 
@@ -790,3 +1004,5 @@
         await loadDashboard();
     });
 })();
+
+

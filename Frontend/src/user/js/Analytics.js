@@ -2,30 +2,25 @@
     let areaChart = null;
     let barChart = null;
     let currentRange = 'thisMonth';
-    let monthMap = {};
 
     const RANGE_MAP = {
-        thisMonth: 2,
+        thisMonth: 1,
         lastMonth: 1,
         last3Months: 3
     };
 
-    function normalizeMonthKey(value) {
-        const str = String(value || '').trim();
-        const match = str.match(/^(\d{4})-(\d{2})$/);
-        return match ? `${match[1]}-${match[2]}` : '';
-    }
-
-    function addMonths(monthKey, delta) {
-        const key = normalizeMonthKey(monthKey);
-        if (!key) return '';
-        const [year, month] = key.split('-').map(Number);
-        const d = new Date(year, (month - 1) + Number(delta || 0), 1);
-        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-    }
+    function toFloatSafe(v) { return Number.isFinite(Number(v)) ? Number(v) : 0; }
 
     function fmt(value) {
         return (parseFloat(value) || 0).toLocaleString('en-PH', { minimumFractionDigits: 2 });
+    }
+
+    function displayRangeLabel(range) {
+        if (!range) return '';
+        if (range === 'thisMonth') return 'This Month';
+        if (range === 'lastMonth') return 'Last Month';
+        if (range === 'last3Months') return 'Last 3 Months';
+        return range;
     }
 
     function logout() {
@@ -34,162 +29,184 @@
     }
     window.logout = logout;
 
-    function updateNavbarDescription(forecastMonthLabel) {
-        const desc = document.querySelector('.navbar .brand-desc');
-        if (desc) {
-            desc.textContent = `Historical actual data vs ${forecastMonthLabel} forecast based on latest imported expenses`;
-        }
-    }
+    function updateSummaryCards(monthlyData, predictionsList) {
+        const totalEl = document.getElementById('totalForecast');
+        const highestDayEl = document.getElementById('highestDayVal');
+        const lowestDayEl = document.getElementById('lowestDayVal');
+        const topCatEl = document.getElementById('mostCatVal');
 
-    async function setupNavbarForecastMonths() {
-        const sel = document.getElementById('dashboard-date-range');
-        if (!sel) return;
+        // Compute totals based on the currently selected range
+        const monthsObj = monthlyData.monthly || {};
+        const allKeys = Object.keys(monthsObj).sort();
+        let selectedKeys = [];
+        if (currentRange === 'thisMonth') selectedKeys = allKeys.slice(-1);
+        else if (currentRange === 'lastMonth') selectedKeys = allKeys.slice(-2, -1);
+        else if (currentRange === 'last3Months') selectedKeys = allKeys.slice(-3);
+        else selectedKeys = allKeys.slice(-3);
 
-        let months = [];
+        const totalVal = (selectedKeys.length ? selectedKeys.reduce((s, k) => s + (parseFloat(monthsObj[k]) || 0), 0) : (monthlyData.total_amount || monthlyData.total_forecast || Object.values(monthsObj || {}).reduce((sum, v) => sum + parseFloat(v || 0), 0)));
+        if (totalEl) totalEl.textContent = fmt(totalVal);
+
+        // Show highest/lowest days only if they fall into the selected keys (range); otherwise display overall values
+        const highestDay = monthlyData?.highest_day || { amount: 0, date: null };
+        const lowestDay = monthlyData?.lowest_day || { amount: 0, date: null };
+        const highestAmt = (highestDay.date && selectedKeys.includes((highestDay.date || '').slice(0,7))) ? highestDay.amount : (monthlyData?.highest_day?.amount || 0);
+        const lowestAmt = (lowestDay.date && selectedKeys.includes((lowestDay.date || '').slice(0,7))) ? lowestDay.amount : (monthlyData?.lowest_day?.amount || 0);
+        if (highestDayEl) highestDayEl.textContent = fmt(highestAmt);
+        if (lowestDayEl) lowestDayEl.textContent = fmt(lowestAmt);
+        const top = (monthlyData.categories && monthlyData.categories.length) ? monthlyData.categories[0] : (monthlyData.top_category || null);
+        if (topCatEl) topCatEl.textContent = fmt(top?.total || 0);
+
+        // Update small helper text under cards
         try {
-            const predBundle = await DataService.getNextThreePredictions();
-            months = Array.isArray(predBundle.months) ? predBundle.months : [];
-        } catch (_err) {}
+            const totalArticle = totalEl ? totalEl.closest('article') : null;
+            if (totalArticle) {
+                const small = totalArticle.querySelector('small');
+                const catCount = (monthlyData.categories && monthlyData.categories.length) || (monthlyData.categories ? monthlyData.categories.length : 0);
+                if (small) small.textContent = `Based on ${catCount} inventory categories • Range: ${displayRangeLabel(currentRange)}`;
+            }
 
-        if (!months.length) months = DataService.nextMonths(new Date().toISOString().slice(0, 7), 3);
+            const highArticle = highestDayEl ? highestDayEl.closest('article') : null;
+            if (highArticle) {
+                const small = highArticle.querySelector('small');
+                if (small) small.textContent = (highestDay.date && selectedKeys.includes((highestDay.date || '').slice(0,7))) ? highestDay.date : 'N/A';
+            }
 
-        monthMap = {};
-        sel.innerHTML = '';
-        months.forEach((m, i) => {
-            const label = DataService.formatMonthLabel(m);
-            const option = document.createElement('option');
-            option.value = label;
-            option.textContent = `${label}${i === 0 ? ' (Forecast)' : ''}`;
-            monthMap[label] = m;
-            sel.appendChild(option);
-        });
-
-        const stored = localStorage.getItem('selectedDateRange');
-        const selected = stored && monthMap[stored] ? stored : (sel.options[0]?.value || '');
-        if (selected) {
-            sel.value = selected;
-            localStorage.setItem('selectedDateRange', selected);
+            const lowArticle = lowestDayEl ? lowestDayEl.closest('article') : null;
+            if (lowArticle) {
+                const small = lowArticle.querySelector('small');
+                if (small) small.textContent = (lowestDay.date && selectedKeys.includes((lowestDay.date || '').slice(0,7))) ? lowestDay.date : 'N/A';
+            }
+        } catch (e) {
+            // defensive
         }
-    }
-
-    function selectedForecastMonth() {
-        const sel = document.getElementById('dashboard-date-range');
-        if (!sel) return DataService.nextMonths(new Date().toISOString().slice(0, 7), 1)[0];
-        return monthMap[sel.value] || DataService.nextMonths(new Date().toISOString().slice(0, 7), 1)[0];
-    }
-
-    function buildChartState(monthlyData, predictionData) {
-        const monthly = monthlyData.monthly || {};
-        const keys = Object.keys(monthly).sort();
-        const rangeCount = RANGE_MAP[currentRange] || 2;
-        const actualKeys = keys.slice(-rangeCount);
-
-        const labels = actualKeys.map((k) => DataService.formatMonthLabel(k).split(' ')[0]);
-        const actualValues = actualKeys.map((k) => parseFloat(monthly[k]) || 0);
-
-        let forecastMonth = normalizeMonthKey(predictionData.month) || normalizeMonthKey(selectedForecastMonth());
-        const latestActualKey = actualKeys[actualKeys.length - 1] || keys[keys.length - 1];
-        if (latestActualKey && (!forecastMonth || forecastMonth <= latestActualKey)) {
-            forecastMonth = addMonths(latestActualKey, 1);
+        if (top) {
+            let mostCatSmall = document.querySelector('#mostCatVal + small');
+            if (!mostCatSmall) {
+                const span = document.querySelector('#mostCatVal');
+                mostCatSmall = span ? (span.closest('article') || span.parentElement).querySelector('small') : null;
+            }
+            const percent = (top.total && Object.values(monthsObj || {}).length) ? ((top.total / Object.values(monthsObj || {}).reduce((sum, v) => sum + parseFloat(v || 0), 0)) * 100) : 0;
+            if (mostCatSmall) mostCatSmall.textContent = `${top.category} - ${percent.toFixed(1)}% of total (overall)`;
         }
-        if (!forecastMonth) {
-            forecastMonth = addMonths(new Date().toISOString().slice(0, 7), 0);
-        }
-        const forecastLabel = DataService.formatMonthLabel(forecastMonth).split(' ')[0];
-        const forecastValue = parseFloat(predictionData.total_predicted || 0);
-
-        const actualSeries = [...actualValues, null];
-        const forecastSeries = [...new Array(actualValues.length).fill(null), forecastValue];
-
-        return {
-            labels: [...labels, forecastLabel],
-            actualSeries,
-            forecastSeries,
-            forecastMonth,
-            actualKeys,
-            monthly
-        };
-    }
-
-    function updateSummaryCards(monthlyData, predictionData, state) {
-        const totalForecastEl = document.getElementById('totalForecast');
-        const highestDayValEl = document.getElementById('highestDayVal');
-        const lowestDayValEl = document.getElementById('lowestDayVal');
-        const mostCatValEl = document.getElementById('mostCatVal');
-
-        if (totalForecastEl) totalForecastEl.textContent = fmt(predictionData.total_predicted || 0);
-        if (highestDayValEl) highestDayValEl.textContent = fmt(monthlyData.highest_day?.amount || 0);
-        if (lowestDayValEl) lowestDayValEl.textContent = fmt(monthlyData.lowest_day?.amount || 0);
-        const top = (monthlyData.categories || [])[0];
-        if (mostCatValEl) mostCatValEl.textContent = fmt(top?.total || 0);
 
         const monthlyGrid = document.querySelector('.monthly-summary-grid');
         if (monthlyGrid) {
             monthlyGrid.innerHTML = '';
-            const latestTwoActual = ((state.actualKeys || []).length ? state.actualKeys : Object.keys(state.monthly).sort()).slice(-2);
-            latestTwoActual.forEach((k) => {
+            // Show selected months (based on currentRange)
+            const monthsObj = monthlyData.monthly || {};
+            const sortedKeys = Object.keys(monthsObj).sort();
+            const lastKeys = selectedKeys.length ? selectedKeys : sortedKeys.slice(-2);
+
+            lastKeys.forEach((k) => {
+                const v = monthsObj[k];
                 const box = document.createElement('div');
                 box.className = 'monthly-box';
                 box.innerHTML = `
-                    <p class="month-label">${DataService.formatMonthLabel(k)} Actual</p>
-                    <p class="month-value">Php <span>${fmt(state.monthly[k])}</span></p>
+                    <p class="month-label">${DataService.formatMonthLabel(k)}</p>
+                    <p class="month-value">\u20B1 <span>${fmt(v)}</span></p>
                 `;
                 monthlyGrid.appendChild(box);
             });
 
-            const forecastBox = document.createElement('div');
-            forecastBox.className = 'monthly-box forecast-box';
-            forecastBox.innerHTML = `
-                <p class="month-label">${DataService.formatMonthLabel(state.forecastMonth)} Forecast</p>
-                <p class="month-value">Php <span>${fmt(predictionData.total_predicted || 0)}</span></p>
-            `;
-            monthlyGrid.appendChild(forecastBox);
-        }
-
-        const panelTitle = document.querySelector('.forecast-panel .panel-header h3');
-        if (panelTitle) panelTitle.textContent = `Historical Actual vs ${DataService.formatMonthLabel(state.forecastMonth)} Forecast`;
-
-        const insight = document.getElementById('keyInsightText');
-        if (insight) {
-            const latestActualKey = Object.keys(state.monthly).sort().slice(-1)[0];
-            const latestActual = parseFloat((state.monthly || {})[latestActualKey] || 0);
-            const forecast = parseFloat(predictionData.total_predicted || 0);
-            const pct = latestActual > 0 ? (((forecast - latestActual) / latestActual) * 100) : 0;
-            const direction = pct >= 0 ? 'up' : 'down';
-            const baseLabel = latestActualKey ? DataService.formatMonthLabel(latestActualKey) : 'latest month';
-            insight.textContent = `${DataService.formatMonthLabel(state.forecastMonth)} forecast is Php ${fmt(forecast)}, ${direction} ${Math.abs(pct).toFixed(1)}% from ${baseLabel} actual.`;
+            // Add predicted month box if available (predictionsList may have {predictions} or {results})
+            try {
+                let forecastMonth = null;
+                let forecastAmount = null;
+                if (predictionsList) {
+                    // Predictions endpoint returns {months, results, predictions}
+                    if (Array.isArray(predictionsList.predictions) && predictionsList.predictions.length) {
+                        forecastMonth = predictionsList.predictions[0].month;
+                        forecastAmount = predictionsList.predictions[0].total_predicted || predictionsList.predictions[0].total || 0;
+                    } else if (Array.isArray(predictionsList.results) && predictionsList.results.length) {
+                        const first = predictionsList.results[0];
+                        forecastMonth = first.month || (predictionsList.months && predictionsList.months[0]);
+                        forecastAmount = first.total_predicted || first.total_predicted === 0 ? first.total_predicted : (first.total || 0);
+                    } else if (predictionsList && predictionsList.month && predictionsList.total_predicted !== undefined) {
+                        forecastMonth = predictionsList.month;
+                        forecastAmount = predictionsList.total_predicted;
+                    }
+                }
+                if (forecastMonth) {
+                    const box = document.createElement('div');
+                    box.className = 'monthly-box forecast-box';
+                    const prevVal = lastKeys.length ? (monthsObj[lastKeys[lastKeys.length - 1]] || 0) : 0;
+                    const pct = prevVal ? (((forecastAmount - prevVal) / prevVal) * 100) : 0;
+                    box.innerHTML = `
+                        <p class="month-label">${DataService.formatMonthLabel(forecastMonth)}</p>
+                        <p class="month-value" style="color:#0b5cff">Php <span>${fmt(forecastAmount)}</span></p>
+                        <small class="month-change ${pct >= 0 ? 'positive' : 'negative'}">${pct >= 0 ? '+' : ''}${pct.toFixed(0)}% from previous</small>
+                    `;
+                    monthlyGrid.appendChild(box);
+                }
+            } catch (e) {
+                // ignore render errors
+            }
         }
     }
 
-    function renderAreaChart(state) {
+    async function renderAreaChart(monthlyData, predictionsList) {
         const canvas = document.getElementById('forecastAreaChart');
         if (!canvas || !window.Chart) return;
         if (areaChart) areaChart.destroy();
+        const monthly = monthlyData || {};
+        // Build historical labels and values
+        const histKeys = Object.keys(monthly).sort();
+        const rangeCount = RANGE_MAP[currentRange] || 3;
+        const histSlice = histKeys.slice(-rangeCount);
+        const histLabels = histSlice.map(k => DataService.formatMonthLabel(k));
+        const histValues = histSlice.map(k => parseFloat(monthly[k]) || 0);
+
+        // Build forecast series from provided predictions list (if any)
+        let forecastLabels = [];
+        let forecastValues = [];
+        try {
+            const preds = predictionsList && predictionsList.results ? predictionsList.results : (predictionsList || {}).predictions || [];
+            // If DataService.getNextThreePredictions returned structured list
+            if (Array.isArray(preds) && preds.length) {
+                // preds may be array of {month, total_predicted}
+                for (const p of preds) {
+                    if (p && p.month) {
+                        forecastLabels.push(DataService.formatMonthLabel(p.month));
+                        forecastValues.push(parseFloat(p.total_predicted || p.total_predicted === 0 ? p.total_predicted : p.total || 0) || 0);
+                    }
+                }
+            } else if (predictionsList && Array.isArray(predictionsList.predictions)) {
+                // DataService.getNextThreePredictions returns {months, results, predictions}
+                for (const item of (predictionsList.predictions || [])) {
+                    forecastLabels.push(DataService.formatMonthLabel(item.month));
+                    forecastValues.push(parseFloat(item.total_predicted || 0) || 0);
+                }
+            }
+        } catch (e) {
+            // ignore
+        }
+
+        // Combine labels so chart shows historical then forecasts side-by-side
+        const labels = [...histLabels, ...forecastLabels];
+        const historicalData = [...histValues, ...Array(forecastLabels.length).fill(null)];
+        const forecastData = [...Array(histLabels.length).fill(null), ...forecastValues];
 
         areaChart = new Chart(canvas.getContext('2d'), {
             type: 'line',
             data: {
-                labels: state.labels,
+                labels,
                 datasets: [
                     {
-                        label: 'Historical Actual',
-                        data: state.actualSeries,
+                        label: 'Historical Expenses',
+                        data: historicalData,
                         borderColor: '#3b82f6',
                         backgroundColor: 'rgba(59,130,246,0.18)',
                         fill: true,
-                        tension: 0.35,
-                        spanGaps: true
+                        tension: 0.35
                     },
                     {
-                        label: `${DataService.formatMonthLabel(state.forecastMonth)} Forecast`,
-                        data: state.forecastSeries,
-                        borderColor: '#ec4899',
-                        backgroundColor: 'rgba(236,72,153,0.14)',
+                        label: 'Forecast',
+                        data: forecastData,
+                        borderColor: '#f97316',
+                        backgroundColor: 'rgba(249,115,22,0.12)',
+                        borderDash: [6, 4],
                         fill: false,
-                        borderDash: [7, 5],
-                        pointRadius: 4,
-                        pointHoverRadius: 6,
-                        spanGaps: true,
                         tension: 0.35
                     }
                 ]
@@ -197,14 +214,9 @@
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                interaction: { mode: 'index', intersect: false },
                 plugins: {
                     legend: { position: 'top' },
-                    tooltip: {
-                        callbacks: {
-                            label: (ctx) => (ctx.raw == null ? null : `${ctx.dataset.label}: Php ${fmt(ctx.raw)}`)
-                        }
-                    }
+                    tooltip: { callbacks: { label: ctx => `Expense: \u20B1 ${fmt(ctx.raw)}` } }
                 }
             }
         });
@@ -219,10 +231,10 @@
         barChart = new Chart(canvas.getContext('2d'), {
             type: 'bar',
             data: {
-                labels: categories.map((c) => c.category),
+                labels: categories.map(c => c.category),
                 datasets: [{
-                    label: 'Expense (Php)',
-                    data: categories.map((c) => parseFloat(c.total) || 0),
+                    label: 'Expense (₱)',
+                    data: categories.map(c => parseFloat(c.total) || 0),
                     backgroundColor: 'rgba(99,102,241,0.75)',
                     borderRadius: 8
                 }]
@@ -233,81 +245,106 @@
                 maintainAspectRatio: false,
                 plugins: { legend: { display: false } },
                 scales: {
-                    x: { ticks: { callback: (v) => `Php ${fmt(v)}` } },
+                    x: { ticks: { callback: v => `₱ ${fmt(v)}` } },
                     y: { grid: { display: false } }
                 }
             }
         });
     }
 
-    function renderInsights(monthlyData, predictionData) {
+    function renderInsights(monthlyData) {
         const list = document.getElementById('insightList');
-        const quick = document.getElementById('quickInsights');
         if (!list) return;
 
-        const categories = monthlyData.categories || [];
-        const predTotal = parseFloat(predictionData.total_predicted || 0);
-        const actualTotal = categories.reduce((sum, c) => sum + (parseFloat(c.total) || 0), 0);
-        const top = categories[0];
-        const delta = predTotal - actualTotal;
-        const messages = [
-            `Forecast total is Php ${fmt(predTotal)} for the selected forecast month.`,
-            top ? `${top.category} remains highest at Php ${fmt(top.total)}.` : 'No category trend available yet.',
-            delta > 0
-                ? `Predicted spending is up by Php ${fmt(delta)} vs historical total.`
-                : `Predicted spending is down by Php ${fmt(Math.abs(delta))} vs historical total.`
+
+        const categories = monthlyData?.categories || [];
+        const sorted = [...categories].sort((a, b) => parseFloat(b.total || 0) - parseFloat(a.total || 0));
+        const top = sorted[0] || null;
+        const monthlyTotals = monthlyData?.monthly || {};
+        const allKeys = Object.keys(monthlyTotals).sort();
+        let selectedKeys = [];
+        if (currentRange === 'thisMonth') selectedKeys = allKeys.slice(-1);
+        else if (currentRange === 'lastMonth') selectedKeys = allKeys.slice(-2, -1);
+        else if (currentRange === 'last3Months') selectedKeys = allKeys.slice(-3);
+        else selectedKeys = allKeys.slice(-3);
+        const total = selectedKeys.length ? selectedKeys.reduce((s, k) => s + (parseFloat(monthlyTotals[k]) || 0), 0) : Object.values(monthlyTotals).reduce((sum, v) => sum + parseFloat(v || 0), 0);
+        const monthKeys = selectedKeys.length ? selectedKeys : Object.keys(monthlyTotals || {});
+        const topShare = total && top ? ((parseFloat(top.total || 0) / total) * 100).toFixed(1) : '0.0';
+
+        const insights = [
+            { tone: 'info', title: 'Total Expenses', value: `₱ ${fmt(total)}`, body: `Range: ${displayRangeLabel(currentRange)} (${monthKeys.length} months)` },
+            { tone: 'neutral', title: 'Top Category', value: top?.category || 'N/A', body: top ? `₱ ${fmt(top.total)} (${topShare}%)` : 'Upload data' },
+            { tone: 'info', title: 'High Day', value: `₱ ${fmt(monthlyData?.highest_day?.amount || 0)}`, body: monthlyData?.highest_day?.date || 'N/A' },
+            { tone: 'positive', title: 'Low Day', value: `₱ ${fmt(monthlyData?.lowest_day?.amount || 0)}`, body: monthlyData?.lowest_day?.date || 'N/A' }
         ];
 
-        const html = messages.map((m, i) => `<div class="insight-item ${i === 2 && delta > 0 ? 'warning' : 'positive'}">${m}</div>`).join('');
-        list.innerHTML = html;
-        if (quick) quick.innerHTML = html;
-        DataService.pushNavbarNotifications(messages.map((m, i) => ({
-            level: i === 2 && delta > 0 ? 'warning' : 'info',
-            message: m
-        })));
+        list.innerHTML = insights.map(item => `
+            <div class="insight-item ${item.tone}">
+                <div class="insight-item-header">
+                    <span class="insight-tag">${item.title}</span>
+                    <span class="insight-value">${item.value}</span>
+                </div>
+                <p class="insight-body">${item.body}</p>
+            </div>
+        `).join('');
     }
 
     async function loadAnalytics() {
         try {
-            const forecastMonth = selectedForecastMonth();
-            const [monthlyData, predictionData] = await Promise.all([
-                DataService.getAnalyticsMonthly(),
-                DataService.getPredictions(forecastMonth)
-            ]);
+            showLoading();
+            // Try dashboard summary first to validate backend availability
+            const dashboard = await DataService.getAnalyticsDashboard().catch(e => { throw new Error('Dashboard error: ' + (e.message || e)); });
+            const monthlyData = await DataService.getAnalyticsMonthly().catch(e => { throw new Error('Monthly error: ' + (e.message || e)); });
+            const predictionsList = await DataService.getNextThreePredictions().catch(() => null);
+            console.debug('Analytics dashboard:', dashboard);
+            console.debug('Analytics monthly:', monthlyData);
+            hideLoading();
 
-            const state = buildChartState(monthlyData, predictionData);
-            updateNavbarDescription(DataService.formatMonthLabel(state.forecastMonth));
-            updateSummaryCards(monthlyData, predictionData, state);
-            renderAreaChart(state);
+            updateSummaryCards(monthlyData, predictionsList);
+            await renderAreaChart(monthlyData.monthly, predictionsList);
             renderBarChart(monthlyData);
-            renderInsights(monthlyData, predictionData);
+            renderInsights(monthlyData);
         } catch (err) {
-            console.error('Analytics load error:', err);
-            NotificationService.error(err.message || 'Unable to load analytics right now.');
+            hideLoading();
+            console.error('Analytics error:', err);
+            const msg = (err && err.message) ? `Analytics error: ${err.message}` : 'Analytics data unavailable. Backend may be down.';
+            NotificationService.error(msg);
         }
+    }
+
+    function showLoading() {
+        document.querySelectorAll('.summary-card h2 span, .chart-wrapper canvas').forEach(el => {
+            el.style.opacity = '0.5';
+        });
+    }
+
+    function hideLoading() {
+        document.querySelectorAll('.summary-card h2 span, .chart-wrapper canvas').forEach(el => {
+            el.style.opacity = '1';
+        });
     }
 
     function bindRangeControls() {
         const calendarBtn = document.getElementById('calendarBtn');
         const popover = document.getElementById('calendarPopover');
         if (!calendarBtn || !popover) return;
-        const display = calendarBtn.querySelector('span');
+        const display = document.getElementById('rangeDateDisplay');
         const options = Array.from(popover.querySelectorAll('.date-option'));
 
         function syncRangeDisplay() {
-            options.forEach((btn) => btn.classList.toggle('active', btn.dataset.range === currentRange));
-            const active = options.find((btn) => btn.dataset.range === currentRange);
+            options.forEach(btn => btn.classList.toggle('active', btn.dataset.range === currentRange));
+            const active = options.find(btn => btn.dataset.range === currentRange);
             if (display && active) display.textContent = active.textContent;
         }
 
         calendarBtn.addEventListener('click', () => {
             const expanded = calendarBtn.getAttribute('aria-expanded') === 'true';
-            calendarBtn.setAttribute('aria-expanded', String(!expanded));
-            popover.setAttribute('aria-hidden', String(expanded));
+            calendarBtn.setAttribute('aria-expanded', !expanded);
+            popover.setAttribute('aria-hidden', expanded);
             popover.style.display = expanded ? 'none' : 'block';
         });
 
-        options.forEach((btn) => {
+        options.forEach(btn => {
             btn.addEventListener('click', async () => {
                 currentRange = btn.dataset.range || 'thisMonth';
                 syncRangeDisplay();
@@ -321,82 +358,92 @@
         syncRangeDisplay();
     }
 
-    function bindNavbarControls() {
-        const forecastSelect = document.getElementById('dashboard-date-range');
-        if (forecastSelect) {
-            forecastSelect.addEventListener('change', async () => {
-                localStorage.setItem('selectedDateRange', forecastSelect.value);
-                await loadAnalytics();
-            });
-        }
-
-        const rerunBtn = document.querySelector('.rerun-btn');
-        if (rerunBtn) {
-            rerunBtn.addEventListener('click', async () => {
-                try {
-                    await DataService.generatePredictions();
-                    await setupNavbarForecastMonths();
-                    await loadAnalytics();
-                    NotificationService.success('Predictions refreshed for next 3 months.');
-                } catch (err) {
-                    NotificationService.error(err.message || 'Failed to re-run prediction.');
-                }
-            });
-        }
-    }
-
     function bindExport() {
-        const pdfBtn = document.getElementById('btnExportPDF');
-        const csvBtn = document.getElementById('btnExportCSV');
-        const insightBtns = [document.getElementById('btnGenerateInsights'), document.getElementById('btnGenerateInsightsSecondary')];
+        document.getElementById('btnExportPDF')?.addEventListener('click', async () => {
+            if (typeof html2canvas === 'undefined' || !window.jspdf) {
+                NotificationService.info('PDF loading...');
+                return;
+            }
+            const canvas = await html2canvas(document.querySelector('.main-content'));
+            const pdf = new window.jspdf.jsPDF('p', 'mm', 'a4');
+            const width = pdf.internal.pageSize.getWidth();
+            const height = (canvas.height * width) / canvas.width;
+            pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, width, height);
+            pdf.save('analytics.pdf');
+        });
 
-        if (pdfBtn) {
-            pdfBtn.addEventListener('click', async () => {
-                if (typeof html2canvas === 'undefined' || !window.jspdf) {
-                    NotificationService.info('PDF library still loading. Try again in a moment.');
-                    return;
-                }
-                const root = document.querySelector('.main-content') || document.body;
-                const canvas = await html2canvas(root, { scale: 1.5, useCORS: true });
-                const { jsPDF } = window.jspdf;
-                const pdf = new jsPDF('p', 'mm', 'a4');
-                const width = pdf.internal.pageSize.getWidth();
-                const height = (canvas.height * width) / canvas.width;
-                pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, width, Math.min(height, 297));
-                pdf.save('analytics_report.pdf');
-            });
-        }
+        document.getElementById('btnExportCSV')?.addEventListener('click', async () => {
+            try {
+                const data = await DataService.getAnalyticsMonthly();
+                const rows = [['Month', 'Total']];
+                Object.entries(data.monthly || {}).forEach(([m, v]) => rows.push([DataService.formatMonthLabel(m), v]));
+                const csv = rows.map(r => r.join(',')).join('\n');
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+                a.download = 'analytics.csv';
+                a.click();
+            } catch (err) {
+                NotificationService.error('Export failed');
+            }
+        });
 
-        if (csvBtn) {
-            csvBtn.addEventListener('click', async () => {
-                try {
-                    const monthly = await DataService.getAnalyticsMonthly();
-                    const rows = [['month', 'total']];
-                    Object.entries(monthly.monthly || {}).forEach(([m, v]) => rows.push([m, v]));
-                    const csv = rows.map((r) => r.join(',')).join('\n');
-                    const a = document.createElement('a');
-                    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
-                    a.download = 'analytics_export.csv';
-                    a.click();
-                    URL.revokeObjectURL(a.href);
-                } catch (_err) {
-                    NotificationService.error('CSV export failed.');
-                }
-            });
-        }
-
-        insightBtns.forEach((btn) => {
-            if (btn) btn.addEventListener('click', loadAnalytics);
+        document.querySelectorAll('[id*="btnGenerateInsights"]').forEach(btn => {
+            btn?.addEventListener('click', loadAnalytics);
         });
     }
 
     document.addEventListener('DOMContentLoaded', async () => {
         if (!window.DataService || !DataService.guardAuth()) return;
         DataService.initNavbarNotifications();
-        await setupNavbarForecastMonths();
+        await configureNavbarMonthPicker();
         bindRangeControls();
-        bindNavbarControls();
         bindExport();
         await loadAnalytics();
     });
+
+    // Reload analytics when the page becomes visible again (fixes tab-switch stale-fetch issues)
+    document.addEventListener('visibilitychange', async () => {
+        try {
+            if (document.visibilityState === 'visible') {
+                await loadAnalytics();
+            }
+        } catch (_e) {
+            // noop
+        }
+    });
+
+    async function configureNavbarMonthPicker() {
+        const select = document.getElementById('dashboard-date-range');
+        if (!select || !window.DataService) return;
+        let months = [];
+        try {
+            const next3 = await DataService.getNextThreePredictions();
+            months = Array.isArray(next3.months) ? next3.months : [];
+        } catch (_err) {
+            // ignore
+        }
+        if (!months.length) {
+            const todayKey = new Date().toISOString().slice(0, 7);
+            months = DataService.nextMonths(todayKey, 3);
+        }
+
+        select.innerHTML = '';
+        months.forEach((key, index) => {
+            const option = document.createElement('option');
+            const label = DataService.formatMonthLabel(key);
+            option.value = key;
+            option.textContent = index === 0 ? `${label} (Forecast)` : label;
+            if (index === 0) option.selected = true;
+            select.appendChild(option);
+        });
+
+        select.addEventListener('change', async () => {
+            // Reload analytics to reflect selection change
+            try {
+                await loadAnalytics();
+            } catch (_e) {
+                // noop
+            }
+        });
+    }
 })();

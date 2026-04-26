@@ -7,7 +7,6 @@
     <script src="https://grxvityhj.github.io/iconsax/script.js"></script>
     <link rel="stylesheet" href="/admin/css/admin_dashboard.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="/js/inventory_expense_chart.js" defer></script>
     <link rel = "stylesheet" href="/admin/css/style.css">
 </head>
 <body>
@@ -71,8 +70,19 @@
   <section id="dashboard" class="tab-section active">
     <div class="grid">
       <div class="card">
-        <h3>Forecast Accuracy Over Time</h3>
-        <p class="subtitle">Monthly accuracy percentage</p>
+        <div class="chart-card-header">
+          <div>
+            <h3>Forecast Accuracy Over Time</h3>
+            <p class="subtitle" id="forecast-subtitle">Monthly accuracy percentage</p>
+          </div>
+          <div class="chart-filter">
+            <label for="forecast-interval" class="visually-hidden">Interval</label>
+            <select id="forecast-interval">
+              <option value="month" selected>Monthly</option>
+              <option value="day">Daily</option>
+            </select>
+          </div>
+        </div>
         <canvas id="forecastChart"></canvas>
       </div>
 
